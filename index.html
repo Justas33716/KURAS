@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt">
+<html lang="lt" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,43 +14,57 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0f0c0a;--card:rgb(255 255 255/.06);--card2:rgb(255 255 255/.1);--ink:#f6f1ea;--mute:#a89e94;--line:rgb(255 255 255/.12);--acc:#ff5a1f;--acc2:#ff8a3d;--good:#3ddc84;--bad:#ff7b72;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{--acc:#ff5a1f;--acc2:#ff8a3d;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+[data-theme=dark]{color-scheme:dark;--bg:#0f0c0a;--card:rgb(255 255 255/.06);--card2:rgb(255 255 255/.1);--ink:#f6f1ea;--mute:#a89e94;--line:rgb(255 255 255/.12);--good:#3ddc84;--bad:#ff7b72;--navbg:rgb(31 27 24/.6);--sheetbg:rgb(31 27 24/.92);--shadow:rgb(0 0 0/.3);--orb:.45;--pcl:58%}
+[data-theme=light]{color-scheme:light;--bg:#f4efe8;--card:rgb(255 255 255/.62);--card2:rgb(255 255 255/.92);--ink:#16120f;--mute:#6d655d;--line:rgb(22 18 15/.09);--good:#0d7a3e;--bad:#b3261e;--navbg:rgb(255 255 255/.72);--sheetbg:rgb(255 255 255/.94);--shadow:rgb(60 30 10/.12);--orb:.28;--pcl:38%}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom));min-height:100vh;transition:background .5s var(--ease),color .5s var(--ease);overscroll-behavior-y:contain}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:var(--orb);pointer-events:none}
 body::before{width:60vw;height:60vw;max-width:420px;max-height:420px;background:radial-gradient(circle,#ff5a1f,transparent 70%);top:40vh;left:-20vw;animation:orb 18s ease-in-out infinite alternate}
-body::after{width:50vw;height:50vw;max-width:360px;max-height:360px;background:radial-gradient(circle,#ffb03d,transparent 70%);top:70vh;right:-15vw;opacity:.25;animation:orb 22s ease-in-out infinite alternate-reverse}
+body::after{width:50vw;height:50vw;max-width:360px;max-height:360px;background:radial-gradient(circle,#ffb03d,transparent 70%);top:70vh;right:-15vw;opacity:calc(var(--orb)*.6);animation:orb 22s ease-in-out infinite alternate-reverse}
 @keyframes orb{to{transform:translate(12vw,-18vh) scale(1.2)}}
 button,input,select{font:inherit;color:inherit}
 button{transition:transform .25s var(--spring),background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
 button:active{transform:scale(.95)}
 a{color:inherit}
 .num{font-family:"Archivo Narrow","Arial Narrow",Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.glass{background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 32px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.08)}
+.glass{background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 32px var(--shadow),inset 0 1px 0 rgb(255 255 255/.08)}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes shimmer{to{background-position:-200% 0}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgb(255 90 31/.55)}70%{box-shadow:0 0 0 10px rgb(255 90 31/0)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
 @keyframes sheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,#ff6a26,#e83a0c);transition:opacity .5s var(--ease),visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sl{display:flex;flex-direction:column;align-items:center;gap:14px;color:#16120f}
+#splash .ic{width:84px;height:84px;border-radius:24px;background:#16120f;display:grid;place-items:center;font-size:40px;color:var(--acc);box-shadow:0 20px 50px rgb(0 0 0/.3);animation:pop .7s var(--spring) both}
+#splash b{font:800 22px Archivo,system-ui,sans-serif;letter-spacing:.3em;animation:rise .6s var(--ease) .2s both}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sl"><div class="ic"><i class="fa-solid fa-gas-pump"></i></div><b>KURAS</b></div></div>
 
 <style>
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#ff6a26 0%,#ff4d17 45%,#e83a0c 100%);color:#16120f;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 28px 28px;box-shadow:0 20px 50px rgb(255 77 23/.25);animation:fade .6s var(--ease)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#ff6a26 0%,#ff4d17 45%,#e83a0c 100%);color:#16120f;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 28px 28px;box-shadow:0 20px 50px rgb(255 77 23/.25)}
 .hero::before{content:"";position:absolute;width:320px;height:320px;right:-110px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.35),transparent 65%);animation:orb 14s ease-in-out infinite alternate}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.18) 50%,transparent 60%);animation:sheen 6s ease-in-out 1s infinite;pointer-events:none}
 .hero>*{position:relative;z-index:1}
 .hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px}
-.brand .logo{width:34px;height:34px;border-radius:10px;background:#16120f;display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 0 0/.25)}
-.brand .logo svg{width:20px;height:20px;animation:float 4s ease-in-out infinite}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:#16120f;display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 0 0/.25);color:var(--acc);font-size:16px}
+.brand .logo i{animation:float 4s ease-in-out infinite}
 .hero h1{font:800 17px Archivo,system-ui,sans-serif;margin:0;letter-spacing:.14em}
 .loc{border:1px solid rgb(255 255 255/.25);background:rgb(22 18 15/.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc i{color:var(--acc2);margin-right:6px}
 .loc:hover{background:#16120f;box-shadow:0 6px 18px rgb(0 0 0/.3)}
 .lbl{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .big{display:flex;align-items:flex-end;gap:10px;margin-top:2px}
@@ -59,24 +73,52 @@ a{color:inherit}
 .big .u{font-weight:700;padding-bottom:8px}
 .where{font-weight:600;margin-top:6px;font-size:15px;min-height:22px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;font-size:12px}
-.stats>div{background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:7px 9px;animation:rise .5s var(--ease) both}
+.hbox{background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px}
+.stats>div{padding:7px 9px;animation:rise .5s var(--ease) both}
 .stats>div:nth-child(2){animation-delay:.05s}.stats>div:nth-child(3){animation-delay:.1s}.stats>div:nth-child(4){animation-delay:.15s}
 .stats b{display:block;font:700 clamp(15px,4.6vw,19px) "Archivo Narrow",system-ui,sans-serif;white-space:nowrap}
-.fuel{position:relative;display:flex;gap:4px;margin-top:16px;background:rgb(22 18 15/.85);border-radius:14px;padding:4px}
+.widgets{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:8px}
+#map{height:132px;border-radius:14px;overflow:hidden;background:#16120f;border:1px solid rgb(255 255 255/.25);z-index:0}
+#map.off{display:none}
+.chart{padding:8px 10px 6px;display:flex;flex-direction:column;min-height:132px}
+.chart .t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.chart .d{font:700 15px "Archivo Narrow",system-ui,sans-serif;margin-top:2px}
+.chart svg{flex:1;width:100%;margin-top:4px;overflow:visible}
+.chart .e{font-size:12px;opacity:.75;margin-top:auto}
+.fuel{position:relative;display:flex;gap:4px;margin-top:14px;background:rgb(22 18 15/.85);border-radius:14px;padding:4px}
 .fuel .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:11px;background:linear-gradient(135deg,#ff7a33,#ff4d17);box-shadow:0 4px 14px rgb(255 77 23/.5);transition:transform .45s var(--spring),width .45s var(--spring);z-index:0}
 .fuel button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:11px;min-height:42px;font-weight:700;cursor:pointer;color:#d9cfc5}
 .fuel button[aria-pressed=true]{color:#16120f}
 .fuel button:hover{color:#fff}.fuel button[aria-pressed=true]:hover{color:#16120f}
+.pin{background:none;border:0}
+.pin span{display:block;transform:translate(-50%,-100%);background:#16120f;color:#fff;font:700 11px "Archivo Narrow",system-ui,sans-serif;padding:3px 6px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 10px rgb(0 0 0/.35);border:1px solid rgb(255 255 255/.2)}
+.pin.b span{background:var(--acc);color:#16120f}
+.me{background:none;border:0}
+.me span{display:block;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#3b82f6;border:3px solid #fff;animation:pulse 2s infinite;box-shadow:0 0 0 0 rgb(59 130 246/.6)}
+.leaflet-control-attribution{font-size:8px!important;background:rgb(0 0 0/.35)!important;color:#ddd!important}
+.leaflet-control-attribution a{color:#fff!important}
+
+/* collapsed mini header */
+#mini{position:fixed;top:0;left:0;right:0;z-index:6;padding:calc(8px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(135deg,rgb(255 106 38/.92),rgb(232 58 12/.92));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#16120f;display:flex;align-items:center;gap:10px;transform:translateY(-110%);transition:transform .4s var(--ease);box-shadow:0 10px 30px rgb(232 58 12/.3);border-radius:0 0 20px 20px}
+#mini.on{transform:none}
+#mini .mp{font:700 26px/1 "Archivo Narrow",system-ui,sans-serif}
+#mini .mw{font-size:13px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mf{font-size:12px;font-weight:800;background:#16120f;color:#fff;border-radius:999px;padding:4px 10px}
 </style>
-<header class="hero">
+<div id="mini"><i class="fa-solid fa-gas-pump"></i><span class="mp num" id="miniP">–</span><span class="mw" id="miniW"></span><span class="mf" id="miniF"></span></div>
+<header class="hero" id="hero">
   <div class="top">
-    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M15 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M9.5 9.5c0 0-2 2.2-2 3.4a2 2 0 0 0 4 0c0-1.2-2-3.4-2-3.4z" fill="#ff5a1f"/></svg></div><h1>KURAS</h1></div>
-    <button class="loc" id="locBtn">Nustatoma vieta…</button>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-gas-pump"></i></div><h1>KURAS</h1></div>
+    <button class="loc" id="locBtn"><i class="fa-solid fa-location-dot"></i>Nustatoma vieta…</button>
   </div>
-  <div class="lbl" id="bigL">Geriausias pasirinkimas</div>
+  <div class="lbl" id="bigL">Geriausias pasirinkimas šalia</div>
   <div class="big"><div class="p num" id="bigP">–</div><div class="u">€/l</div></div>
   <div class="where" id="bigW">Ieškau geriausios degalinės šalia tavęs…</div>
   <div class="stats" id="stats"></div>
+  <div class="widgets">
+    <div id="map"></div>
+    <div class="chart hbox" id="chart"><span class="t">Pigiausia LT</span><span class="d num" id="chD">–</span><span class="e">Kraunama…</span></div>
+  </div>
   <div class="fuel" id="fuel"><span class="ind" id="fuelInd"></span>
     <button data-f="dyzelinas">Dyzelinas</button><button data-f="benzinas_95">Benzinas 95</button><button data-f="snd">Dujos</button>
   </div>
@@ -84,82 +126,125 @@ a{color:inherit}
 
 <style>
 main{max-width:720px;margin:0 auto;padding:16px 14px 0}
+.alert{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 14px;margin-bottom:12px;border-color:rgb(255 90 31/.6)!important;background:linear-gradient(135deg,rgb(255 90 31/.22),var(--card))!important;animation:rise .5s var(--spring)}
+.alert i{font-size:20px;color:var(--acc);animation:float 2s ease-in-out infinite}
+.alert[hidden]{display:none}
 .bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .seg{position:relative;flex:1;display:flex;border-radius:14px;padding:4px}
 .seg .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--ink);transition:transform .45s var(--spring),width .45s var(--spring);z-index:0}
-.seg button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:10px;padding:8px 10px;min-height:42px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.seg button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:10px;padding:8px 8px;min-height:42px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.seg button i{margin-right:6px}
 .seg button[aria-pressed=true]{color:var(--bg)}
 .seg button:not([aria-pressed=true]):hover{color:var(--ink)}
-.favchip{border-radius:14px;min-width:52px;min-height:50px;font-size:20px;cursor:pointer;color:var(--mute)}
-.favchip[aria-pressed=true]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.18)}
-.favchip:hover{color:var(--ink)}
+.chip{border-radius:14px;min-width:50px;min-height:50px;font-size:17px;cursor:pointer;color:var(--mute)}
+.chip[aria-pressed=true]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.18)}
+.chip:hover{color:var(--ink)}
+.search{position:relative;margin-bottom:10px}
+.search>i{z-index:2;position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input[type=search]{width:100%;border-radius:14px;min-height:46px;padding:10px 40px 10px 42px;font-size:16px;color:var(--ink)}
+.search button{z-index:2;position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mute);width:34px;height:34px;border-radius:10px;cursor:pointer}
+.search button[hidden]{display:none}
 select{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;font-size:16px}
-select option{background:#1f1b18}
+[data-theme=dark] select option{background:#1f1b18}
 .note{font-size:13px;color:var(--mute);margin:0 2px 12px}
-.st{position:relative;overflow:hidden;border-radius:20px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:start;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
-.st:hover{transform:translateY(-3px);background:var(--card2);box-shadow:0 16px 40px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.1)}
-.st.best{border-color:rgb(255 90 31/.7);background:linear-gradient(135deg,rgb(255 90 31/.18),rgb(255 255 255/.05))}
+#ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:7;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;color:var(--acc);font-size:18px;transform:translateY(-70px);opacity:0;pointer-events:none}
+#ptr.spin i{animation:spin .8s linear infinite}
+.swr{position:relative;margin-bottom:12px;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+.swbg{position:absolute;inset:0;border-radius:20px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-weight:800;font-size:14px;overflow:hidden}
+.swbg .l{color:#16120f;opacity:0}.swbg .r{color:#16120f;opacity:0}
+.swr.goR .swbg{background:linear-gradient(90deg,#ff7a33,rgb(255 122 51/.2))}.swr.goR .swbg .l{opacity:1}
+.swr.goL .swbg{background:linear-gradient(270deg,#ffc53d,rgb(255 197 61/.2))}.swr.goL .swbg .r{opacity:1}
+.st{position:relative;overflow:hidden;border-radius:20px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:start;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);touch-action:pan-y}
+.st.drag{transition:none}
+.st::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--pc,transparent)}
+@media (hover:hover){.st:hover{transform:translateY(-3px);background:var(--card2);box-shadow:0 16px 40px var(--shadow),inset 0 1px 0 rgb(255 255 255/.1)}.st:hover .lg{transform:rotate(-6deg) scale(1.06)}}
+.st.best{border-color:rgb(255 90 31/.7);background:linear-gradient(135deg,rgb(255 90 31/.18),var(--card))}
 .st.best::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.08) 50%,transparent 60%);animation:sheen 4s ease-in-out 1s infinite;pointer-events:none}
 .rank{position:absolute;top:10px;right:12px;font:800 11px Archivo,system-ui,sans-serif;color:var(--mute);opacity:.7}
-.lg{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 15px Archivo,system-ui,sans-serif;color:#16120f;box-shadow:0 4px 12px rgb(0 0 0/.25);transition:transform .35s var(--spring)}
-.st:hover .lg{transform:rotate(-6deg) scale(1.06)}
-.lg img{width:86%;height:86%;object-fit:contain}
+.lg{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 15px Archivo,system-ui,sans-serif;color:#16120f;box-shadow:0 4px 12px rgb(0 0 0/.2);transition:transform .35s var(--spring)}
+.lg img{width:86%;height:86%;object-fit:contain;opacity:0;transition:opacity .4s var(--ease)}.lg img.on{opacity:1}
 .lg.ini{background:var(--bc,linear-gradient(135deg,#ff7a33,#e83a0c));color:var(--bt,#fff);font-size:var(--bs,15px);letter-spacing:-.02em;text-align:center;line-height:1}
-.lg img{opacity:0;transition:opacity .4s var(--ease)}.lg img.on{opacity:1}
 .nm{font-weight:800;font-size:17px;line-height:1.2}
 .ad{font-size:13px;color:var(--mute)}
 .pr{text-align:right;padding-top:12px}
-.pr .v{font:700 30px/1 "Archivo Narrow",system-ui,sans-serif}
-.st.best .pr .v{color:var(--acc2)}
+.pr .v{font:700 30px/1 "Archivo Narrow",system-ui,sans-serif;color:var(--pc,var(--ink))}
 .pr .o{font-size:12px;color:var(--mute)}
 .meta{grid-column:2/4;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:4px}
-.meta .km{font-weight:700}
+.meta .km{font-weight:700}.meta .km i{color:var(--acc);margin-right:4px}
 .sv{color:var(--good);font-weight:700}.ls{color:var(--bad);font-weight:700}
 .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 .tag.c{border-color:var(--acc);color:var(--acc)}
 .tag.hot{background:var(--acc);border-color:var(--acc);color:#16120f;animation:pulse 2.2s infinite}
 .acts{grid-column:1/4;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.acts a,.acts button{flex:1 1 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card2);border-radius:12px;min-height:42px;padding:9px 10px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .25s var(--spring),background .3s,border-color .3s,box-shadow .3s}
-.acts a:hover,.acts button:hover{border-color:rgb(255 255 255/.3);transform:translateY(-1px)}
-.acts a:active{transform:scale(.95)}
-.acts .go{background:linear-gradient(135deg,#ff7a33,#ff4d17);color:#16120f;border-color:transparent;box-shadow:0 6px 18px rgb(255 77 23/.35)}
-.acts .go:hover{box-shadow:0 10px 26px rgb(255 77 23/.5)}
+.acts a,.acts button,.btn{flex:1 1 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card2);border-radius:12px;min-height:42px;padding:9px 10px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .25s var(--spring),background .3s,border-color .3s,box-shadow .3s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.acts a:hover,.acts button:hover,.btn:hover{border-color:var(--mute);transform:translateY(-1px)}
+.acts a:active,.btn:active{transform:scale(.95)}
+.go{background:linear-gradient(135deg,#ff7a33,#ff4d17)!important;color:#16120f!important;border-color:transparent!important;box-shadow:0 6px 18px rgb(255 77 23/.35)}
+.go:hover{box-shadow:0 10px 26px rgb(255 77 23/.5)}
 .acts .fav{flex:0 0 46px}
-.acts .fav[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
-.acts .fav[aria-pressed=true]{animation:rise .4s var(--spring)}
+.fav[aria-pressed=true]{color:#ffb020!important;border-color:#ffb020!important}
+#list.compact .st{grid-template-columns:36px minmax(0,1fr) auto;padding:10px 12px;align-items:center;gap:0 10px}
+#list.compact .swr{margin-bottom:8px}
+#list.compact .lg{width:36px;height:36px;border-radius:10px;--bs:10px}
+#list.compact .ad,#list.compact .acts,#list.compact .rank,#list.compact .meta .tag,#list.compact .meta .sv,#list.compact .meta .ls{display:none}
+#list.compact .meta{grid-column:2/3;margin:0;font-size:12px}
+#list.compact .nm{font-size:15px}
+#list.compact .pr{padding:0;grid-row:1/3;grid-column:3}
+#list.compact .pr .v{font-size:24px}
 .empty{text-align:center;padding:40px 16px;color:var(--mute);border-radius:20px;animation:rise .5s var(--ease)}
-.sk{height:132px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,rgb(255 255 255/.04) 25%,rgb(255 255 255/.1) 37%,rgb(255 255 255/.04) 63%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
+.empty i{font-size:28px;display:block;margin-bottom:10px;color:var(--acc)}
+.sk{height:132px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 37%,var(--card) 63%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
 .more{display:block;width:100%;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer;margin-bottom:12px}
 .more:hover{background:var(--card2)}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin:4px 0 14px}
+.cf{position:fixed;z-index:40;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:cf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 </style>
+<div id="ptr" class="glass"><i class="fa-solid fa-droplet"></i></div>
 <main>
 <section id="v-list">
+  <div class="alert glass" id="alert" hidden><i class="fa-solid fa-bell"></i><div id="alertT"></div></div>
   <div class="bar">
-    <div class="seg glass" id="sort"><span class="ind" id="sortInd"></span><button data-s="smart">⚡ Arti ir pigu</button><button data-s="cheap">💸 Pigiausia LT</button></div>
-    <button class="favchip glass" id="favOnly" aria-pressed="false" aria-label="Rodyti tik mėgstamas">★</button>
+    <div class="seg glass" id="sort"><span class="ind" id="sortInd"></span><button data-s="smart"><i class="fa-solid fa-bolt"></i>Arti ir pigu</button><button data-s="cheap"><i class="fa-solid fa-coins"></i>Pigiausia LT</button></div>
+    <button class="chip glass" id="favOnly" aria-pressed="false" aria-label="Tik mėgstamos"><i class="fa-solid fa-star"></i></button>
+    <button class="chip glass" id="compactBtn" aria-pressed="false" aria-label="Kompaktiškas vaizdas"><i class="fa-solid fa-list"></i></button>
   </div>
+  <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input class="glass" id="q" type="search" placeholder="Ieškoti degalinės ar miesto…" autocomplete="off"><button id="qx" hidden aria-label="Išvalyti"><i class="fa-solid fa-xmark"></i></button></div>
   <p class="note" id="note"></p>
   <div id="list"><div class="sk"></div><div class="sk" style="animation-delay:.15s"></div><div class="sk" style="animation-delay:.3s"></div></div>
+  <p class="hint"><i class="fa-solid fa-hand-pointer"></i> Perbrauk kortelę: dešinėn – važiuoti, kairėn – į mėgstamas. Patempk žemyn – atnaujinti.</p>
 </section>
 
 <style>
 h2{font:800 28px/1.1 Archivo,system-ui,sans-serif;margin:8px 0 6px;animation:rise .5s var(--ease)}
 .lead{color:var(--mute);margin:0 0 14px;font-size:15px;animation:rise .5s var(--ease) .05s both}
-.cd{border-radius:20px;padding:16px;margin-bottom:12px;animation:rise .5s var(--ease) both;transition:transform .35s var(--ease),background .35s}
-.cd:hover{background:var(--card2)}
-.cd:nth-child(2){animation-delay:.06s}.cd:nth-child(3){animation-delay:.12s}.cd:nth-child(4){animation-delay:.18s}
+.cd{border-radius:20px;padding:16px;margin-bottom:12px;animation:rise .5s var(--ease) both;transition:background .35s}
+.cd:nth-child(2){animation-delay:.06s}.cd:nth-child(3){animation-delay:.12s}.cd:nth-child(4){animation-delay:.18s}.cd:nth-child(5){animation-delay:.24s}
 .cd .h{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.cd .h b{font-size:17px}
+.cd .h b,.cd>b{font-size:17px}
+.cd>b i,.cd .h b i{color:var(--acc);margin-right:8px}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .row label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px;flex:1 1 140px}
-input[type=text],input[type=number]{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;font-size:16px;width:100%;transition:border-color .3s,box-shadow .3s}
+input[type=text],input[type=number],input[type=search]{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;font-size:16px;width:100%;transition:border-color .3s,box-shadow .3s}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.25)}
 .sw{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
-.sw:hover{border-color:rgb(255 255 255/.3)}
+.sw i{margin-right:6px}
+.sw:hover{border-color:var(--mute)}
 .sw[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16120f;box-shadow:0 4px 14px rgb(255 77 23/.4)}
 .lnk{font-weight:700;color:var(--acc)}
 .wallet{background:#fff;color:#000;border-radius:14px;padding:12px;margin-top:10px;text-align:center}
 .wallet svg{max-width:100%;height:auto}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12px;color:var(--mute)}
+.kpi b{display:block;font:700 22px "Archivo Narrow",system-ui,sans-serif;color:var(--ink)}
+.kpi div:first-child b{color:var(--good)}
+.bars{margin-top:12px;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.br .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .t{height:12px;border-radius:9px;background:var(--card2);overflow:hidden}
+.br .t span{display:block;height:100%;border-radius:9px;background:var(--bc2,var(--acc));width:0;transition:width .9s var(--ease)}
+.br .v{text-align:right;font:700 15px "Archivo Narrow",system-ui,sans-serif}
+.bigchart{width:100%;height:150px;margin-top:10px;overflow:visible}
 footer{max-width:720px;margin:24px auto 0;padding:0 14px 10px;text-align:center;font-size:12px;color:var(--mute);animation:fade 1s var(--ease)}
 footer b{color:var(--ink);font-weight:800}
 footer .heart{display:inline-block;color:var(--acc);animation:float 2.5s ease-in-out infinite}
@@ -168,6 +253,17 @@ footer .heart{display:inline-block;color:var(--acc);animation:float 2.5s ease-in
   <h2>Nuolaidų kortelės</h2>
   <p class="lead">Pažymėk, kurias korteles turi, ir įvesk jų numerį. Prie degalinės matysi kainą su nuolaida, o kasoje galėsi parodyti barkodą. Nuolaidos dydžiai apytiksliai, pasitikslink savo programėlėje.</p>
   <div id="cards"></div>
+</section>
+
+<section id="v-stat" hidden>
+  <h2>Statistika</h2>
+  <p class="lead">Tavo sutaupymai ir kurie tinklai pigiausi šiandien.</p>
+  <div class="cd glass"><b><i class="fa-solid fa-piggy-bank"></i>Tavo sutaupymai</b>
+    <div class="kpi" id="kpi"></div>
+    <p class="note" style="margin:10px 0 0">Skaičiuojama, kai paspaudi „Važiuoti“ ar perbrauki kortelę: kiek pigiau, nei pilant arčiausioje degalinėje (<span id="tankL">50</span> l).</p>
+  </div>
+  <div class="cd glass"><b><i class="fa-solid fa-chart-simple"></i>Vidutinė kaina pagal tinklus</b><div class="note" id="barsF" style="margin:4px 0 0"></div><div class="bars" id="bars"></div></div>
+  <div class="cd glass"><b><i class="fa-solid fa-chart-line"></i>Pigiausios kainos istorija</b><div id="bigChart"></div></div>
 </section>
 
 <section id="v-set" hidden>
@@ -179,36 +275,60 @@ footer .heart{display:inline-block;color:var(--acc);animation:float 2.5s ease-in
       <label>Sąnaudos (l/100 km)<input type="number" id="cons" min="2" max="30" step="0.1" inputmode="decimal"></label>
     </div>
   </div>
-  <div class="cd glass">
-    <b>Vieta</b>
+  <div class="cd glass"><b><i class="fa-solid fa-bell"></i>Kainų pranešimas</b>
+    <p class="note" style="margin:6px 0 0">Kai iki 20 km nuo tavęs kaina nukris žemiau ribos, viršuje atsiras pranešimas, o appso ikonėlė gaus ženkliuką.</p>
     <div class="row">
-      <button class="sw" id="gpsBtn">📍 Naudoti GPS</button>
+      <label>Dyzelinas žemiau (€)<input type="number" step="0.01" inputmode="decimal" data-th="dyzelinas" placeholder="pvz. 1,90"></label>
+      <label>Benzinas 95 žemiau (€)<input type="number" step="0.01" inputmode="decimal" data-th="benzinas_95" placeholder="pvz. 1,70"></label>
+      <label>Dujos žemiau (€)<input type="number" step="0.01" inputmode="decimal" data-th="snd" placeholder="pvz. 0,75"></label>
+    </div>
+  </div>
+  <div class="cd glass"><b><i class="fa-solid fa-circle-half-stroke"></i>Tema</b>
+    <div class="row" id="themeRow"><button class="sw" data-theme-set="auto"><i class="fa-solid fa-wand-magic-sparkles"></i>Auto</button><button class="sw" data-theme-set="light"><i class="fa-solid fa-sun"></i>Šviesi</button><button class="sw" data-theme-set="dark"><i class="fa-solid fa-moon"></i>Tamsi</button></div>
+    <p class="note" style="margin:8px 0 0">„Auto“ – pagal telefono nustatymą.</p>
+  </div>
+  <div class="cd glass">
+    <b><i class="fa-solid fa-location-dot"></i>Vieta</b>
+    <div class="row">
+      <button class="sw" id="gpsBtn"><i class="fa-solid fa-location-crosshairs"></i>Naudoti GPS</button>
       <select id="town" aria-label="Miestas"><option value="">Arba pasirink miestą…</option></select>
     </div>
   </div>
-  <p class="note">Duomenys: <a href="https://degalukainos.ena.lt/">Lietuvos energetikos agentūra (LEA)</a>, degalinių pateiktos rytinės kainos be lojalumo nuolaidų. Kainos atnaujinamos darbo dienomis apie 10 val.; per dieną degalinė jas gali pakeisti. Atstumas yra tiesiai ×1,3, apytikslis kelias.</p>
+  <p class="note">Duomenys: <a href="https://degalukainos.ena.lt/">Lietuvos energetikos agentūra (LEA)</a>, degalinių pateiktos rytinės kainos be lojalumo nuolaidų. Kainos atnaujinamos darbo dienomis apie 10 val.; per dieną degalinė jas gali pakeisti. Atstumas yra tiesiai ×1,3, apytikslis kelias. Žemėlapis © OpenStreetMap, © CARTO.</p>
 </section>
 </main>
-<footer>© <span id="yr">2026</span> <b>Justas Rumša</b>. Visos teisės saugomos.<br>Sukurta su <span class="heart">♥</span> Klaipėdoje</footer>
+<footer>© <span id="yr">2026</span> <b>Justas Rumša</b>. Visos teisės saugomos.<br>Sukurta su <i class="fa-solid fa-heart heart"></i> Klaipėdoje</footer>
 
 <style>
-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:22px;z-index:5;background:rgb(31 27 24/.6)}
-nav .ind{position:absolute;top:6px;bottom:6px;left:6px;border-radius:16px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.14);transition:transform .45s var(--spring),width .45s var(--spring)}
-nav button{position:relative;z-index:1;flex:1;border:0;background:transparent;min-height:50px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;border-radius:16px}
-nav button[aria-pressed=true]{color:var(--ink)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:22px;z-index:5;background:var(--navbg)!important}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;border-radius:16px;background:var(--card2);border:1px solid var(--line);transition:transform .45s var(--spring),width .45s var(--spring)}
+nav button{position:relative;z-index:1;flex:1;border:0;background:transparent;min-height:52px;font-weight:700;font-size:11px;color:var(--mute);cursor:pointer;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button i{font-size:18px;transition:transform .35s var(--spring)}
+nav button[aria-pressed=true]{color:var(--acc)}
+nav button[aria-pressed=true] i{transform:translateY(-1px) scale(1.12)}
 nav button:hover{color:var(--ink)}
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:end center;z-index:9;animation:fade .25s var(--ease)}
 .sheet[hidden]{display:none}
-.sheet .in{background:rgb(31 27 24/.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line);border-bottom:0;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));animation:up .45s var(--spring)}
+.sheet .in{background:var(--sheetbg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line);border-bottom:0;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));animation:up .45s var(--spring)}
 .sheet .in::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
-.sheet .in b{font-size:20px}
+.sheet .in>b{font-size:20px}
 .sheet .x{margin-top:14px;width:100%;min-height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
+.dh{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.dh .nm{font-size:20px}
+.fp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fp div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12px;color:var(--mute)}
+.fp div.on{border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.15)}
+.fp b{display:block;font:700 24px "Archivo Narrow",system-ui,sans-serif;color:var(--ink)}
+#dmap{height:170px;border-radius:16px;margin-top:12px;overflow:hidden;border:1px solid var(--line)}
+.dinfo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.dinfo i{color:var(--acc);margin-right:5px}
 </style>
-<nav id="nav" class="glass"><span class="ind" id="navInd"></span><button data-v="list">⛽ Degalinės</button><button data-v="cards">💳 Kortelės</button><button data-v="set">⚙️ Nustatymai</button></nav>
+<nav id="nav" class="glass"><span class="ind" id="navInd"></span><button data-v="list"><i class="fa-solid fa-gas-pump"></i>Degalinės</button><button data-v="cards"><i class="fa-solid fa-credit-card"></i>Kortelės</button><button data-v="stat"><i class="fa-solid fa-chart-pie"></i>Statistika</button><button data-v="set"><i class="fa-solid fa-gear"></i>Nustatymai</button></nav>
 <div class="sheet" id="sheet" hidden><div class="in"><b id="shT"></b><div id="shB"></div><button class="x" id="shX">Uždaryti</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const API='https://api-degalukainos.ena.lt/api/v1/public/prices/latest';
@@ -219,38 +339,64 @@ const CHAINS=[
  {k:'neste',n:'Neste',p:'Neste kortelė',re:/neste/i,d:3.5,u:'https://www.neste.lt/'},
  {k:'orlen',n:'Orlen',p:'Orlen Vitay',re:/orlen/i,d:2,u:'https://www.orlen.lt/'}
 ];
+const BRANDS=[
+ {re:/viada/i,n:'Viada',d:'viada.lt',t:'VIADA',c:'#e30613'},
+ {re:/circle\s*k/i,n:'Circle K',d:'circlek.lt',t:'K',c:'linear-gradient(135deg,#ee2a24,#f58220)',s:'24px'},
+ {re:/neste/i,n:'Neste',d:'neste.lt',t:'NESTE',c:'#00843d'},
+ {re:/orlen/i,n:'Orlen',d:'orlen.lt',t:'ORLEN',c:'#e2001a'},
+ {re:/baltic\s*petroleum/i,n:'Baltic Petroleum',d:'balticpetroleum.lt',t:'BP',c:'#003b7a'},
+ {re:/emsi/i,n:'Emsi',d:'emsi.lt',t:'EMSI',c:'#0057a8'},
+ {re:/saurida/i,n:'Saurida',d:'saurida.lt',t:'SAU',c:'#1f6f3f'},
+ {re:/jozita/i,n:'Jozita',d:'jozita.lt',t:'JOZ',c:'#d4202a'},
+ {re:/alau[sš]a/i,n:'Alauša',d:'alausa.lt',t:'ALA',c:'#c8102e'},
+ {re:/stateta|statoil/i,n:'Stateta',d:'stateta.lt',t:'ST',c:'#e2001a'},
+ {re:/skulas/i,n:'Skulas',d:'skulas.lt',t:'SKU',c:'#004b93'},
+ {re:/boost/i,n:'Boost',d:'',t:'BST',c:'#111',tc:'#ffd400'},
+ {re:/trevena/i,n:'Trevena',d:'',t:'TR',c:'#0a5c36'},
+ {re:/eniris/i,n:'Eniris',d:'',t:'EN',c:'#ef7d00'},
+ {re:/bonsa/i,n:'Bonsa',d:'',t:'BON',c:'#1d4ed8'}
+];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=v=>v.toFixed(3).replace('.',',');
 const eur2=v=>v.toFixed(2).replace('.',',');
+const km1=v=>v.toFixed(1).replace('.',',');
 const ld=(k,d)=>{try{const v=localStorage.getItem('kuras_'+k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem('kuras_'+k,JSON.stringify(v))}catch(e){}};
+const hap=(ms=8)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-const S=Object.assign({fuel:'dyzelinas',sort:'smart',favOnly:'0',tank:50,cons:8,view:'list'},ld('s',{}));
+const S=Object.assign({fuel:'dyzelinas',sort:'smart',favOnly:'0',tank:50,cons:8,view:'list',compact:'0',theme:'auto',th:{}},ld('s',{}));
 if(!['smart','cheap'].includes(S.sort))S.sort='smart';
-let shown=25,lastBig='';
-let msg='',lea='';let cards=ld('cards',{}),favs=new Set(ld('favs',[])),loc=ld('loc',null),cache=ld('cache',{}),stations=[];
+if(!['list','cards','stat','set'].includes(S.view))S.view='list';
+S.th=S.th||{};
+let shown=25,lastBig='',q='',lastRows={},mapKey='',confKey='';
+let msg='',lea='';let cards=ld('cards',{}),favs=new Set(ld('favs',[])),loc=ld('loc',null),cache=ld('cache',{}),hist=ld('hist',{}),trips=ld('trips',[]),stations=[];
 for(const [k,v] of Object.entries(cache)){if(!v||typeof v.la!=='number'||typeof v.lo!=='number'||!v.p||typeof v.p!=='object')delete cache[k]}
 const save=()=>sv('s',S);
 
-const sid=x=>(x.latitude||0).toFixed(5)+','+(x.longitude||0).toFixed(5);
-const BRANDS=[
- {re:/viada/i,d:'viada.lt',t:'VIADA',c:'#e30613'},
- {re:/circle\s*k/i,d:'circlek.lt',t:'K',c:'linear-gradient(135deg,#ee2a24,#f58220)',s:'24px'},
- {re:/neste/i,d:'neste.lt',t:'NESTE',c:'#00843d'},
- {re:/orlen/i,d:'orlen.lt',t:'ORLEN',c:'#e2001a'},
- {re:/baltic\s*petroleum/i,d:'balticpetroleum.lt',t:'BP',c:'#003b7a'},
- {re:/emsi/i,d:'emsi.lt',t:'EMSI',c:'#0057a8'},
- {re:/saurida/i,d:'saurida.lt',t:'SAU',c:'#1f6f3f'},
- {re:/jozita/i,d:'',t:'JOZ',c:'#d4202a'},
- {re:/alau[sš]a/i,d:'',t:'ALA',c:'#c8102e'},
- {re:/stateta|statoil/i,d:'',t:'ST',c:'#e2001a'},
- {re:/skulas/i,d:'',t:'SKU',c:'#004b93'},
- {re:/boost/i,d:'',t:'BST',c:'#111',tc:'#ffd400'},
- {re:/trevena/i,d:'',t:'TR',c:'#0a5c36'},
- {re:/eniris/i,d:'',t:'EN',c:'#ef7d00'}
-];
+const sid=s=>(s.la||0).toFixed(5)+','+(s.lo||0).toFixed(5);
 const brandOf=s=>BRANDS.find(b=>b.re.test((s.n||'')+' '+(s.c||'')));
+const chainOf=s=>CHAINS.find(c=>c.re.test((s.n||'')+' '+(s.c||'')));
+const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const town=a=>(a||'').split(',')[0].trim();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ddmm=s=>s?s.slice(5,10).split('-').reverse().join('.'):'';
+const mdd=s=>s?s.slice(5,10).replace('-','.'):'';
+const navUrl=s=>`https://maps.apple.com/?daddr=${s.la},${s.lo}&dirflg=d`;
+const wazeUrl=s=>`https://waze.com/ul?ll=${s.la},${s.lo}&navigate=yes`;
+
+/* ---------- theme ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+  const t=S.theme==='auto'?(mq.matches?'dark':'light'):S.theme;
+  document.documentElement.dataset.theme=t;
+  for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',b.dataset.themeSet===S.theme);
+  if(tiles&&window.L){const u=tileUrl();tiles.setUrl(u);dTiles&&dTiles.setUrl(u)}
+}
+mq.addEventListener&&mq.addEventListener('change',()=>S.theme==='auto'&&applyTheme());
+const tileUrl=()=>`https://{s}.basemaps.cartocdn.com/${document.documentElement.dataset.theme==='light'?'light_all':'dark_all'}/{z}/{x}/{y}{r}.png`;
+
+/* ---------- logos ---------- */
 function logoHTML(s){
   const b=brandOf(s),txt=esc(b?b.t:(s.n||'?').replace(/^(UAB|AB|IĮ)\s+/i,'').slice(0,2).toUpperCase());
   const st=b?` style="--bc:${b.c};--bt:${b.tc||'#fff'};--bs:${b.s||(b.t.length>3?'11px':'15px')}"`:'';
@@ -258,14 +404,10 @@ function logoHTML(s){
   if(!srcs.length)return `<div class="lg ini"${st}>${txt}</div>`;
   return `<div class="lg ini"${st} data-t="${txt}" data-alt="${esc(srcs.slice(1).join('|'))}"><img src="${esc(srcs[0])}" alt="" onload="lgOk(this)" onerror="lgFail(this)"></div>`;
 }
-window.lgOk=img=>{if(img.naturalWidth&&img.naturalWidth<32){lgFail(img);return}img.parentNode.classList.remove('ini');img.parentNode.firstChild!==img&&(img.parentNode.firstChild.nodeType===3)&&img.parentNode.firstChild.remove();img.classList.add('on')};
+window.lgOk=img=>{if(img.naturalWidth&&img.naturalWidth<32){lgFail(img);return}img.parentNode.classList.remove('ini');img.classList.add('on')};
 window.lgFail=img=>{const p=img.parentNode;if(!p)return;const alt=(p.dataset.alt||'').split('|').filter(Boolean);if(alt.length){p.dataset.alt=alt.slice(1).join('|');img.src=alt[0];return}p.classList.add('ini');p.textContent=p.dataset.t};
-const chainOf=x=>CHAINS.find(c=>c.re.test(x.gas_station_name+' '+(x.company?.name||'')));
-const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
-const town=a=>(a||'').split(',')[0].trim();
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const ddmm=s=>s?s.slice(5,10).replace('-','.'):'';
 
+/* ---------- data ---------- */
 async function load(){
   try{
     let r;
@@ -276,17 +418,30 @@ async function load(){
     const j=await r.json();
     for(const x of j.data||[]){
       if(!x.latitude||!x.longitude)continue;
-      const id=sid(x),old=cache[id]||{p:{}};
+      const s0={la:x.latitude,lo:x.longitude},id=sid(s0),old=cache[id]||{p:{}};
       const p=old.p||{};
       for(const [f,v] of Object.entries(x.prices||{})){if(v&&v.price!=null)p[f]={v:+v.price,t:v.submitted_at}}
       cache[id]={n:x.gas_station_name,c:x.company?.name||'',a:x.address,la:x.latitude,lo:x.longitude,lg:x.logo_url||x.company?.logo_url||'',p};
     }
-    sv('cache',cache);sv('fetched',Date.now());lea='LEA: '+(j.data||[]).length+' degalinių gauta';
-  }catch(e){lea='LEA klaida: '+e.message;msg+='Nepavyko pasiekti LEA, rodau paskutines išsaugotas kainas. ';
-    if(!Object.keys(cache).length){$('#list').innerHTML='<div class="empty">Nepavyko užkrauti kainų iš LEA ('+esc(e.message)+'). Patikrink internetą arba išjunk Safari turinio blokatorių / iCloud Private Relay šiai svetainei. <br><br><button class="sw" id="retryBtn">Bandyti dar kartą</button></div>';return}}
+    sv('cache',cache);sv('fetched',Date.now());lea='LEA: '+(j.data||[]).length+' degalinių';
+    stations=Object.values(cache);
+    recordHist();
+  }catch(e){lea='LEA klaida: '+e.message;msg='Nepavyko pasiekti LEA, rodau paskutines išsaugotas kainas. ';
+    if(!Object.keys(cache).length){$('#list').innerHTML='<div class="empty glass"><i class="fa-solid fa-plug-circle-xmark"></i>Nepavyko užkrauti kainų iš LEA ('+esc(e.message)+'). Patikrink internetą.<br><br><button class="sw" id="retryBtn"><i class="fa-solid fa-rotate-right"></i>Bandyti dar kartą</button></div>';return}}
   stations=Object.values(cache);
   fillTowns();render();
 }
+function recordHist(){
+  const d=today(),h=hist[d]||{};
+  for(const f of Object.keys(FUEL)){
+    const ps=stations.filter(s=>s.p[f]&&s.p[f].t&&s.p[f].t.slice(0,10)>=dayShift(-7)).map(s=>s.p[f].v);
+    if(ps.length)h[f]={min:Math.min(...ps),avg:ps.reduce((a,b)=>a+b,0)/ps.length};
+  }
+  hist[d]=h;
+  const keys=Object.keys(hist).sort();while(keys.length>90)delete hist[keys.shift()];
+  sv('hist',hist);
+}
+const dayShift=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 
 function fillTowns(){
   const m={};for(const s of stations){const t=town(s.a);if(!t||/ k\.$|kaim/.test(t))continue;(m[t]=m[t]||[]).push(s)}
@@ -294,80 +449,99 @@ function fillTowns(){
   $('#town').innerHTML='<option value="">Arba pasirink miestą…</option>'+opts.map(([t,v])=>{const la=v.reduce((s,x)=>s+x.la,0)/v.length,lo=v.reduce((s,x)=>s+x.lo,0)/v.length;return `<option value="${la},${lo}">${esc(t)}</option>`}).join('');
 }
 
+function setLocBtn(){$('#locBtn').innerHTML='<i class="fa-solid fa-location-dot"></i>'+(loc?esc(loc.n):'Nustatoma vieta…')}
 function gps(){
-  $('#locBtn').textContent='Nustatoma vieta…';
+  $('#locBtn').innerHTML='<i class="fa-solid fa-location-crosshairs fa-spin"></i>Nustatoma vieta…';
   setTimeout(()=>{if(!loc)noLoc()},3000);
   if(!navigator.geolocation){noLoc();return}
   navigator.geolocation.getCurrentPosition(p=>{loc={la:p.coords.latitude,lo:p.coords.longitude,n:'Mano vieta'};msg='';sv('loc',loc);render()},noLoc,{enableHighAccuracy:true,timeout:12000,maximumAge:120000});
 }
 function noLoc(){if(!loc){loc={la:55.7033,lo:21.1443,n:'Klaipėda'}}msg='GPS nepavyko, rodau pagal: '+loc.n+'. Vietą pakeisi paspaudęs viršuje. ';render()}
 
-function rows(){
+function rowsAll(f){
   if(!loc)return[];
-  const f=S.fuel,lt=today();
   const latest=stations.reduce((m,s)=>s.p[f]&&s.p[f].t>m?s.p[f].t:m,'');
   return stations.filter(s=>s.p[f]).map(s=>{
-    const km=hav(loc.la,loc.lo,s.la,s.lo)*1.3,ch=chainOf({gas_station_name:s.n,company:{name:s.c}}),cd=ch&&cards[ch.k]?.has?ch:null;
+    const km=hav(loc.la,loc.lo,s.la,s.lo)*1.3,ch=chainOf(s),cd=ch&&cards[ch.k]?.has?ch:null;
     const disc=cd?(+cards[ch.k].d||ch.d)/100:0,pe=s.p[f].v-disc;
     const trip=2*km*S.cons/100*pe,total=S.tank*pe+trip;
-    return {s,km,ch,cd,pe,raw:s.p[f].v,t:s.p[f].t,old:s.p[f].t.slice(0,10)<latest.slice(0,10),total};
-  }).filter(r=>(S.favOnly!=='1'||favs.has(sid({latitude:r.s.la,longitude:r.s.lo}))));
+    return {s,id:sid(s),km,ch,cd,pe,raw:s.p[f].v,t:s.p[f].t,old:s.p[f].t.slice(0,10)<latest.slice(0,10),total};
+  });
 }
 
+/* ---------- render ---------- */
 function render(){
   for(const b of document.querySelectorAll('#fuel button'))b.setAttribute('aria-pressed',b.dataset.f===S.fuel);
   for(const b of document.querySelectorAll('#sort button'))b.setAttribute('aria-pressed',b.dataset.s===S.sort);
   $('#favOnly').setAttribute('aria-pressed',S.favOnly==='1');
+  $('#compactBtn').setAttribute('aria-pressed',S.compact==='1');
+  $('#compactBtn').innerHTML=S.compact==='1'?'<i class="fa-solid fa-table-cells-large"></i>':'<i class="fa-solid fa-list"></i>';
+  $('#list').classList.toggle('compact',S.compact==='1');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);
-  for(const v of ['list','cards','set'])$('#v-'+v).hidden=S.view!==v;
+  for(const v of ['list','cards','stat','set'])$('#v-'+v).hidden=S.view!==v;
   requestAnimationFrame(inds);
   $('#tank').value=S.tank;$('#cons').value=S.cons;
-  $('#locBtn').textContent=loc?'📍 '+loc.n:'Nustatoma vieta…';
+  for(const i of document.querySelectorAll('[data-th]'))if(document.activeElement!==i)i.value=S.th[i.dataset.th]??'';
+  setLocBtn();
   renderCards();
   if(!stations.length)return;
-  const R=rows();
+  const all=rowsAll(S.fuel);
   const smart=S.sort==='smart';
   $('#bigL').textContent=smart?'Geriausias pasirinkimas šalia':'Pigiausia visoje Lietuvoje';
-  if(!R.length){
-    const fav=S.favOnly==='1';
-    $('#list').innerHTML=`<div class="empty glass">${fav?'Dar nepažymėjai mėgstamų degalinių.<br>Spausk ★ prie degalinės, o čia išjunk žvaigždutę.':loc?'Šio kuro kainų dar nėra. Pabandyk kitą kuro rūšį.':'Laukiu vietos…'}${lea.startsWith('LEA klaida')?'<br><small>'+esc(lea)+'</small>':''}</div>`;
-    $('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';$('#note').textContent=msg;return}
-  const near=R.reduce((a,b)=>a.km<b.km?a:b);
+  renderChart();checkAlert();
+  if(S.view==='stat')renderStats(all);
+  if(!all.length){$('#list').innerHTML=`<div class="empty glass"><i class="fa-solid fa-location-dot"></i>${loc?'Šio kuro kainų dar nėra.':'Laukiu vietos…'}</div>`;$('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';$('#note').textContent=msg;return}
+  const near=all.reduce((a,b)=>a.km<b.km?a:b);
   const key=smart?(r=>r.total):(r=>r.pe);
-  R.sort((a,b)=>key(a)-key(b)||a.km-b.km);
-  const best=R[0];
-  const cheapest=R.reduce((a,b)=>a.pe<b.pe||(a.pe===b.pe&&a.km<b.km)?a:b);
-  const ps=R.map(r=>r.raw),avg=ps.reduce((a,b)=>a+b,0)/ps.length;
+  all.sort((a,b)=>key(a)-key(b)||a.km-b.km);
+  const best=all[0];
+  const cheapest=all.reduce((a,b)=>a.pe<b.pe||(a.pe===b.pe&&a.km<b.km)?a:b);
+  const ps=all.map(r=>r.raw),avg=ps.reduce((a,b)=>a+b,0)/ps.length;
   countTo($('#bigP'),best.pe);
-  $('#bigW').textContent=`${best.s.n}, ${town(best.s.a)} · ~${best.km.toFixed(1).replace('.',',')} km${best.cd?' · su kortele':''}`;
-  const lt=R.reduce((m,r)=>r.t>m?r.t:m,'');
-  $('#stats').innerHTML=`<div>Vidurkis<b class="num">${eur(avg)}</b></div><div>Min. LT<b class="num">${eur(cheapest.pe)}</b></div><div>Arčiausia<b class="num">${near.km.toFixed(1).replace('.',',')} km</b></div><div>Kainos<b class="num">${ddmm(lt)}</b></div>`;
+  const bw=`${best.s.n}, ${town(best.s.a)} · ~${km1(best.km)} km${best.cd?' · su kortele':''}`;
+  $('#bigW').textContent=bw;
+  $('#miniP').textContent=eur(best.pe);$('#miniW').textContent=bw;$('#miniF').textContent=FUEL[S.fuel];
+  const lt=all.reduce((m,r)=>r.t>m?r.t:m,'');
+  $('#stats').innerHTML=`<div class="hbox">Vidurkis<b class="num">${eur(avg)}</b></div><div class="hbox">Min. LT<b class="num">${eur(cheapest.pe)}</b></div><div class="hbox">Arčiausia<b class="num">${km1(near.km)} km</b></div><div class="hbox">Kainos<b class="num">${mdd(lt)}</b></div>`;
+  updateMap(all.slice(0,5),best);
+  const saved=near.total-best.total;
+  if(smart&&saved>3){const k=today()+S.fuel+best.id;if(k!==confKey&&!ld('conf_'+k,0)){confKey=k;sv('conf_'+k,1);setTimeout(()=>confetti(saved),700)}}
+  // filtering for list
+  let R=all;
+  if(S.favOnly==='1')R=R.filter(r=>favs.has(r.id));
+  const qq=q.trim().toLowerCase();
+  if(qq)R=R.filter(r=>((r.s.n||'')+' '+(r.s.a||'')+' '+(r.s.c||'')).toLowerCase().includes(qq));
   const oldN=R.slice(0,shown).filter(r=>r.old).length;
   $('#note').textContent=msg+(smart?`Rikiuota pagal tikrą kainą: ${S.tank} l kuro + kelionė ten ir atgal (${String(S.cons).replace('.',',')} l/100 km). `:'Rikiuota tik pagal kainą, atstumas nesvarbus. ')+(oldN?`${oldN} degal. kaina senesnė (pažymėta data). `:'');
+  if(!R.length){
+    $('#list').innerHTML=`<div class="empty glass">${S.favOnly==='1'&&!qq?'<i class="fa-solid fa-star"></i>Dar nepažymėjai mėgstamų degalinių.<br>Spausk žvaigždutę prie degalinės arba perbrauk kortelę kairėn.':'<i class="fa-solid fa-magnifying-glass"></i>Nieko nerasta pagal „'+esc(q)+'“.'}</div>`;return}
+  const mn=Math.min(...R.map(r=>r.pe)),mx=Math.max(...R.map(r=>r.pe)),span=Math.max(mx-mn,.001);
+  lastRows={};for(const r of R)lastRows[r.id]=r;lastRows._near=near;
   const list=R.slice(0,shown);
   $('#list').innerHTML=list.map((r,i)=>{
-    const id=sid({latitude:r.s.la,longitude:r.s.lo}),diff=near.total-r.total,isB=r===best;
-    const ini=esc((r.s.n||'?').slice(0,2).toUpperCase());
-    return `<article class="st glass${isB?' best':''}" style="--i:${Math.min(i,12)}">
+    const diff=near.total-r.total,isB=r===best;
+    const hue=Math.round(140-140*Math.min(1,(r.pe-mn)/span));
+    return `<div class="swr" style="--i:${Math.min(i,12)}"><div class="swbg"><span class="l"><i class="fa-solid fa-diamond-turn-right"></i> Važiuoti</span><span class="r">Mėgstama <i class="fa-solid fa-star"></i></span></div>
+    <article class="st glass${isB?' best':''}" data-id="${r.id}" style="--pc:hsl(${hue} 72% var(--pcl))">
       <span class="rank">#${i+1}</span>
       ${logoHTML(r.s)}
       <div><div class="nm">${esc(r.s.n)}</div><div class="ad">${esc(r.s.a)}</div></div>
       <div class="pr"><div class="v num">${eur(r.pe)}</div><div class="o">${r.cd?'be kortelės '+eur(r.raw):'€/l'}${r.old?' · '+ddmm(r.t):''}</div></div>
-      <div class="meta"><span class="km num">📍 ~${r.km.toFixed(1).replace('.',',')} km</span>
+      <div class="meta"><span class="km num"><i class="fa-solid fa-location-dot"></i>~${km1(r.km)} km</span>
         ${isB?`<span class="tag hot">${smart?'Geriausia':'Pigiausia'}</span>`:''}
         ${r===near?'<span class="tag">Arčiausia</span>':(smart?`<span class="${diff>=0?'sv':'ls'}">${diff>=0?'Sutaupysi':'Permokėsi'} ${eur2(Math.abs(diff))} €</span>`:'')}
         ${r.ch?`<span class="tag${r.cd?' c':''}">${r.cd?'Su '+esc(r.ch.p):esc(r.ch.p)+' −'+String(r.ch.d).replace('.',',')+' ct'}</span>`:''}</div>
       <div class="acts">
-        <a class="go" href="https://maps.apple.com/?daddr=${r.s.la},${r.s.lo}&dirflg=d">Važiuoti</a>
-        <a href="https://waze.com/ul?ll=${r.s.la},${r.s.lo}&navigate=yes">Waze</a>
-        ${r.ch?(r.cd&&cards[r.ch.k].num?`<button data-card="${r.ch.k}">Kortelė</button>`:`<button data-get="${r.ch.k}">Gauk kortelę</button>`):''}
-        <button class="fav" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Mėgstama">★</button>
-      </div></article>`}).join('')+(R.length>shown?`<button class="more glass" id="moreBtn">Rodyti daugiau (${R.length-shown})</button>`:'');
+        <a class="go" data-go="${r.id}" href="${navUrl(r.s)}"><i class="fa-solid fa-diamond-turn-right"></i>Važiuoti</a>
+        <a data-go="${r.id}" href="${wazeUrl(r.s)}"><i class="fa-brands fa-waze"></i>Waze</a>
+        ${r.ch?(r.cd&&cards[r.ch.k].num?`<button data-card="${r.ch.k}"><i class="fa-solid fa-barcode"></i>Kortelė</button>`:`<button data-get="${r.ch.k}"><i class="fa-solid fa-id-card"></i>Gauk kortelę</button>`):''}
+        <button class="fav" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="Mėgstama"><i class="fa-solid fa-star"></i></button>
+      </div></article></div>`}).join('')+(R.length>shown?`<button class="more glass" id="moreBtn"><i class="fa-solid fa-chevron-down"></i> Rodyti daugiau (${R.length-shown})</button>`:'');
 }
 
 function inds(){
-  for(const [wrap,ind,sel] of [['#fuel','#fuelInd','[aria-pressed=true]'],['#sort','#sortInd','[aria-pressed=true]'],['#nav','#navInd','[aria-pressed=true]']]){
-    const w=$(wrap),b=w&&w.querySelector('button'+sel),i=$(ind);if(!b||!i)continue;
+  for(const [wrap,ind] of [['#fuel','#fuelInd'],['#sort','#sortInd'],['#nav','#navInd']]){
+    const w=$(wrap),b=w&&w.querySelector('button[aria-pressed=true]'),i=$(ind);if(!b||!i)continue;
     i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-i.offsetLeft}px)`;
   }
 }
@@ -381,51 +555,219 @@ function countTo(el,to){
   requestAnimationFrame(step);
 }
 
+/* ---------- map ---------- */
+let map,tiles,markers,dmap,dTiles;
+function initMap(){
+  if(!window.L||map)return;
+  try{
+    map=L.map('map',{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false});
+    map.attributionControl.setPrefix('');
+    tiles=L.tileLayer(tileUrl(),{maxZoom:18,attribution:'© OSM © CARTO'}).addTo(map);
+    markers=L.layerGroup().addTo(map);
+    map.setView([55.7,21.14],10);
+  }catch(e){map=null;$('#map').classList.add('off')}
+}
+function updateMap(top,best){
+  if(!window.L){$('#map').classList.add('off');return}
+  initMap();if(!map)return;
+  const k=S.fuel+S.sort+(loc?loc.la.toFixed(3)+loc.lo.toFixed(3):'')+top.map(r=>r.id+r.pe).join();
+  if(k===mapKey)return;mapKey=k;
+  markers.clearLayers();
+  const pts=[];
+  if(loc){markers.addLayer(L.marker([loc.la,loc.lo],{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[0,0]}),interactive:false}));pts.push([loc.la,loc.lo])}
+  for(const r of top.slice().reverse()){
+    const m=L.marker([r.s.la,r.s.lo],{icon:L.divIcon({className:'pin'+(r===best?' b':''),html:`<span>${eur(r.pe)}</span>`,iconSize:[0,0]})});
+    m.on('click',()=>openDetail(r.id));markers.addLayer(m);pts.push([r.s.la,r.s.lo]);
+  }
+  setTimeout(()=>{map.invalidateSize();if(pts.length>1)map.fitBounds(pts,{padding:[26,26],maxZoom:13});else if(pts.length)map.setView(pts[0],12)},50);
+}
+
+/* ---------- charts ---------- */
+function series(f,n){return Object.keys(hist).sort().slice(-n).map(d=>({d,v:hist[d][f]&&hist[d][f].min})).filter(x=>x.v)}
+function sparkSVG(pts,w,h,col,fill){
+  if(pts.length<2)return '';
+  const vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),sp=Math.max(mx-mn,.01);
+  const xy=pts.map((p,i)=>[i/(pts.length-1)*w,h-4-(p.v-mn)/sp*(h-10)]);
+  const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const len=xy.reduce((s,p,i)=>i?s+Math.hypot(p[0]-xy[i-1][0],p[1]-xy[i-1][1]):0,0);
+  const last=xy[xy.length-1];
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${fill}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len}"><animate attributeName="stroke-dashoffset" to="0" dur="1s" fill="freeze"/></path><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${col}"/></svg>`;
+}
+function renderChart(){
+  const pts=series(S.fuel,14),el=$('#chart');
+  const cur=pts.length?pts[pts.length-1].v:null;
+  let delta='';
+  if(pts.length>1){const dv=cur-pts[0].v;delta=` <small style="font-size:12px">${dv<=0?'<i class="fa-solid fa-arrow-trend-down"></i>':'<i class="fa-solid fa-arrow-trend-up"></i>'} ${dv>0?'+':''}${(dv*100).toFixed(1).replace('.',',')} ct</small>`}
+  el.innerHTML=`<span class="t">Pigiausia LT · ${pts.length>1?pts.length+' d.':'šiandien'}</span><span class="d num">${cur?eur(cur)+' €':'–'}${delta}</span>`+(pts.length>1?sparkSVG(pts,120,60,'#16120f','rgb(22 18 15/.12)'):'<span class="e"><i class="fa-solid fa-seedling"></i> Grafikas pildysis kasdien, kai atidarysi appsą.</span>');
+}
+
+/* ---------- alert ---------- */
+function checkAlert(){
+  const hits=[];
+  if(loc)for(const f of Object.keys(FUEL)){
+    const lim=+S.th[f];if(!lim)continue;
+    const rs=rowsAll(f).filter(r=>r.km<=20&&r.pe<lim).sort((a,b)=>a.pe-b.pe);
+    if(rs.length)hits.push({f,r:rs[0],lim});
+  }
+  const a=$('#alert');
+  if(!hits.length){a.hidden=true;try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}return}
+  a.hidden=false;
+  $('#alertT').innerHTML=hits.map(h=>`<b>${FUEL[h.f]}</b> jau <b class="num">${eur(h.r.pe)} €</b> – ${esc(h.r.s.n)}, ${esc(town(h.r.s.a))} (~${km1(h.r.km)} km). Riba: ${eur2(h.lim)} €`).join('<br>');
+  try{navigator.setAppBadge&&navigator.setAppBadge(hits.length)}catch(e){}
+}
+
+/* ---------- stats ---------- */
+function renderStats(all){
+  $('#tankL').textContent=S.tank;
+  const m=today().slice(0,7);
+  const tm=trips.filter(t=>t.d.slice(0,7)===m),sum=a=>a.reduce((s,t)=>s+Math.max(0,t.s),0);
+  $('#kpi').innerHTML=`<div>Šį mėnesį<b class="num">${eur2(sum(tm))} €</b></div><div>Kelionių<b class="num">${tm.length}</b></div><div>Iš viso<b class="num">${eur2(sum(trips))} €</b></div>`;
+  const g={};
+  for(const r of all){const b=brandOf(r.s),n=b?b.n:(r.s.c||r.s.n||'?').replace(/^(UAB|AB)\s+/i,'');(g[n]=g[n]||{n,c:b?b.c:'',v:[]}).v.push(r.raw)}
+  const arr=Object.values(g).filter(x=>x.v.length>=2).map(x=>({...x,a:x.v.reduce((s,v)=>s+v,0)/x.v.length})).sort((a,b)=>a.a-b.a).slice(0,10);
+  $('#barsF').textContent=FUEL[S.fuel]+' · tinklai su bent 2 degalinėmis';
+  if(arr.length){
+    const mn=arr[0].a,mx=arr[arr.length-1].a,sp=Math.max(mx-mn,.01);
+    $('#bars').innerHTML=arr.map(x=>`<div class="br"><span class="n">${esc(x.n)}</span><span class="t"><span style="--bc2:${/gradient/.test(x.c)?'#ee2a24':(x.c||'var(--acc)')}" data-w="${(30+70*(x.a-mn)/sp).toFixed(0)}"></span></span><span class="v num">${eur(x.a)}</span></div>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const s of document.querySelectorAll('#bars [data-w]'))s.style.width=s.dataset.w+'%'}));
+  }else $('#bars').innerHTML='<p class="note">Kol kas per mažai duomenų.</p>';
+  const pts=series(S.fuel,60);
+  $('#bigChart').innerHTML=pts.length>1?`<div class="bigchart">${sparkSVG(pts,320,150,'#ff5a1f','rgb(255 90 31/.14)')}</div><div class="note" style="display:flex;justify-content:space-between;margin:4px 0 0"><span>${mdd(pts[0].d)}</span><span>${eur(Math.min(...pts.map(p=>p.v)))} – ${eur(Math.max(...pts.map(p=>p.v)))} €</span><span>${mdd(pts[pts.length-1].d)}</span></div>`:'<p class="note" style="margin:10px 0 0"><i class="fa-solid fa-seedling"></i> Istorija kaupiasi: kiekvieną dieną, kai atidarai appsą, įrašoma pigiausia kaina.</p>';
+}
+function logTrip(id){
+  const r=lastRows[id],near=lastRows._near;if(!r)return;
+  trips.push({d:today(),s:+(near?near.total-r.total:0).toFixed(2),n:r.s.n,f:S.fuel});
+  if(trips.length>400)trips=trips.slice(-400);sv('trips',trips);
+}
+
+/* ---------- confetti ---------- */
+function confetti(saved){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const b=$('#bigP').getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+  const cols=['#ff5a1f','#ffb03d','#16120f','#fff','#3ddc84'];
+  for(let i=0;i<46;i++){
+    const e=document.createElement('i');e.className='cf';
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*170;
+    e.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%cols.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+120}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s`;
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1700);
+  }
+  hap([10,40,10]);
+  const w=$('#bigW');const old=w.textContent;w.innerHTML=`<i class="fa-solid fa-sack-dollar"></i> Sutaupysi ~${eur2(saved)} € palyginus su arčiausia!`;setTimeout(()=>{w.textContent=old},3200);
+}
+
+/* ---------- cards & sheets ---------- */
 function renderCards(){
-  $('#cards').innerHTML=CHAINS.map(c=>{const m=cards[c.k]||{};return `<div class="cd">
-    <div class="h"><b>${c.n} · ${c.p}</b><button class="sw" data-has="${c.k}" aria-pressed="${!!m.has}">${m.has?'Turiu':'Neturiu'}</button></div>
-    ${m.has?`<div class="row"><label>Kortelės numeris (iš kortelės ar programėlės)<input type="text" inputmode="numeric" data-num="${c.k}" value="${esc(m.num||'')}"></label><label>Nuolaida, ct/l<input type="number" step="0.1" data-d="${c.k}" value="${esc(m.d??c.d)}"></label></div>${m.num?`<button class="sw" style="margin-top:10px" data-card="${c.k}">Rodyti barkodą</button>`:''}`
+  $('#cards').innerHTML=CHAINS.map(c=>{const m=cards[c.k]||{};return `<div class="cd glass">
+    <div class="h"><b><i class="fa-solid fa-credit-card"></i>${c.n} · ${c.p}</b><button class="sw" data-has="${c.k}" aria-pressed="${!!m.has}">${m.has?'<i class="fa-solid fa-check"></i>Turiu':'Neturiu'}</button></div>
+    ${m.has?`<div class="row"><label>Kortelės numeris (iš kortelės ar programėlės)<input type="text" inputmode="numeric" data-num="${c.k}" value="${esc(m.num||'')}"></label><label>Nuolaida, ct/l<input type="number" step="0.1" data-d="${c.k}" value="${esc(m.d??c.d)}"></label></div>${m.num?`<button class="sw" style="margin-top:10px" data-card="${c.k}"><i class="fa-solid fa-barcode"></i>Rodyti barkodą</button>`:''}`
     :`<p class="note" style="margin:8px 0 0">Apie −${String(c.d).replace('.',',')} ct/l. Registracija nemokama: <a class="lnk" href="${c.u}">${esc(c.u.replace('https://www.','').replace('/',''))}</a></p>`}
   </div>`}).join('');
 }
-
-function sheet(t,h){$('#shT').textContent=t;$('#shB').innerHTML=h;$('#sheet').hidden=false}
+function sheet(t,h){$('#shT').textContent=t;$('#shB').innerHTML=h;$('#sheet').hidden=false;hap()}
+function closeSheet(){$('#sheet').hidden=true;if(dmap){dmap.remove();dmap=null;dTiles=null}}
 function showCard(k){
   const c=CHAINS.find(x=>x.k===k),m=cards[k]||{};
   sheet(c.p,`<div class="wallet"><svg id="bc"></svg></div><p class="note" style="margin-top:10px">Parodyk kasininkui arba nuskenuok prie kasos.</p>`);
   try{JsBarcode('#bc',m.num,{format:'CODE128',width:2.2,height:90,displayValue:true,margin:6})}catch(e){$('#shB').querySelector('.wallet').textContent=m.num}
 }
+function openDetail(id){
+  const s=cache[id];if(!s)return;
+  const r=lastRows[id],km=loc?hav(loc.la,loc.lo,s.la,s.lo)*1.3:null,ch=chainOf(s);
+  sheet('',`<div class="dh">${logoHTML(s)}<div><div class="nm">${esc(s.n)}</div><div class="ad">${esc(s.a)}</div></div></div>
+    <div class="fp">${Object.entries(FUEL).map(([f,n])=>`<div class="${f===S.fuel?'on':''}">${n}<b class="num">${s.p[f]?eur(s.p[f].v):'–'}</b>${s.p[f]?ddmm(s.p[f].t):'nėra'}</div>`).join('')}</div>
+    <div class="dinfo">${km!=null?`<span><i class="fa-solid fa-route"></i>~${km1(km)} km</span>`:''}${r&&lastRows._near&&r!==lastRows._near?`<span class="${lastRows._near.total-r.total>=0?'sv':'ls'}"><i class="fa-solid fa-sack-dollar"></i>${lastRows._near.total-r.total>=0?'Sutaupysi':'Permokėsi'} ${eur2(Math.abs(lastRows._near.total-r.total))} €</span>`:''}${ch?`<span><i class="fa-solid fa-id-card"></i>${esc(ch.p)} −${String(ch.d).replace('.',',')} ct</span>`:''}<span><i class="fa-solid fa-building"></i>${esc(s.c)}</span></div>
+    <div id="dmap"></div>
+    <div class="acts" style="margin-top:12px"><a class="go" data-go="${id}" href="${navUrl(s)}"><i class="fa-solid fa-diamond-turn-right"></i>Važiuoti</a><a data-go="${id}" href="${wazeUrl(s)}"><i class="fa-brands fa-waze"></i>Waze</a><button class="fav" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Mėgstama"><i class="fa-solid fa-star"></i></button></div>`);
+  if(window.L)setTimeout(()=>{try{
+    dmap=L.map('dmap',{zoomControl:false,attributionControl:false});dTiles=L.tileLayer(tileUrl(),{maxZoom:18}).addTo(dmap);
+    L.marker([s.la,s.lo],{icon:L.divIcon({className:'pin b',html:`<span>${s.p[S.fuel]?eur(s.p[S.fuel].v):esc(s.n)}</span>`,iconSize:[0,0]})}).addTo(dmap);
+    if(loc){L.marker([loc.la,loc.lo],{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[0,0]})}).addTo(dmap);dmap.fitBounds([[s.la,s.lo],[loc.la,loc.lo]],{padding:[30,30],maxZoom:15})}else dmap.setView([s.la,s.lo],14);
+  }catch(e){$('#dmap').remove()}},120);else $('#dmap').remove();
+}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);sv('favs',[...favs]);for(const b of document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`))b.setAttribute('aria-pressed',favs.has(id));hap(12)}
 
+/* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.f){S.fuel=b.dataset.f;shown=25;save();render()}
-  else if(b.dataset.s){S.sort=b.dataset.s;shown=25;save();render();scrollTo({top:0,behavior:'smooth'})}
-  else if(b.id==='favOnly'){S.favOnly=S.favOnly==='1'?'0':'1';save();render()}
+  const a=e.target.closest('a[data-go]');if(a){logTrip(a.dataset.go);hap();return}
+  const b=e.target.closest('button');
+  if(!b){const st=e.target.closest('article.st');if(st&&!swiped)openDetail(st.dataset.id);return}
+  if(b.dataset.f){S.fuel=b.dataset.f;shown=25;save();hap();render()}
+  else if(b.dataset.s){S.sort=b.dataset.s;shown=25;save();hap();render();scrollTo({top:0,behavior:'smooth'})}
+  else if(b.id==='favOnly'){S.favOnly=S.favOnly==='1'?'0':'1';save();hap();render()}
+  else if(b.id==='compactBtn'){S.compact=S.compact==='1'?'0':'1';save();hap();render()}
+  else if(b.id==='qx'){q='';$('#q').value='';b.hidden=true;render()}
   else if(b.id==='moreBtn'){shown+=25;render()}
-  else if(b.dataset.v&&b.parentElement.id==='nav'){S.view=b.dataset.v;save();render();scrollTo(0,0)}
-  else if(b.dataset.fav){const i=b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);sv('favs',[...favs]);b.setAttribute('aria-pressed',favs.has(i))}
-  else if(b.dataset.has){const k=b.dataset.has;cards[k]=Object.assign(cards[k]||{},{has:!cards[k]?.has});sv('cards',cards);render()}
+  else if(b.dataset.v&&b.parentElement.id==='nav'){S.view=b.dataset.v;save();hap();render();scrollTo(0,0)}
+  else if(b.dataset.fav)toggleFav(b.dataset.fav);
+  else if(b.dataset.themeSet){S.theme=b.dataset.themeSet;save();hap();applyTheme()}
+  else if(b.dataset.has){const k=b.dataset.has;cards[k]=Object.assign(cards[k]||{},{has:!cards[k]?.has});sv('cards',cards);hap();render()}
   else if(b.dataset.card)showCard(b.dataset.card);
-  else if(b.dataset.get){const c=CHAINS.find(x=>x.k===b.dataset.get);sheet(c.p,`<p>Su kortele šioje degalinėje dyzelinas būtų maždaug ${String(c.d).replace('.',',')} ct/l pigesnis. Užsiregistruoti nemokamai gali čia: <a class="lnk" href="${c.u}">${esc(c.u)}</a></p><p class="note">Gavęs kortelę, įsivesk jos numerį skiltyje „Kortelės“.</p>`)}
-  else if(b.id==='locBtn'){sheet('Vieta',`<div class="row"><button class="sw" id="gps2">📍 Naudoti GPS</button></div><div class="row"><select id="town2" style="width:100%">${$('#town').innerHTML}</select></div>`)}
-  else if(b.id==='gps2'||b.id==='gpsBtn'){$('#sheet').hidden=true;gps()}
-  else if(b.id==='shX')$('#sheet').hidden=true;
+  else if(b.dataset.get){const c=CHAINS.find(x=>x.k===b.dataset.get);sheet(c.p,`<p>Su kortele šioje degalinėje kuras būtų maždaug ${String(c.d).replace('.',',')} ct/l pigesnis. Užsiregistruoti nemokamai gali čia: <a class="lnk" href="${c.u}">${esc(c.u)}</a></p><p class="note">Gavęs kortelę, įsivesk jos numerį skiltyje „Kortelės“.</p>`)}
+  else if(b.id==='locBtn'){sheet('Vieta',`<div class="row"><button class="sw" id="gps2"><i class="fa-solid fa-location-crosshairs"></i>Naudoti GPS</button></div><div class="row"><select id="town2" style="width:100%">${$('#town').innerHTML}</select></div>`)}
+  else if(b.id==='gps2'||b.id==='gpsBtn'){closeSheet();gps()}
+  else if(b.id==='shX')closeSheet();
   else if(b.id==='retryBtn'){$('#list').innerHTML='<div class="sk"></div><div class="sk"></div>';load()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='tank'||t.id==='cons'){const v=parseFloat(String(t.value).replace(',','.'));if(v>0){S[t.id]=v;save();render()}}
-  else if(t.id==='town'||t.id==='town2'){if(!t.value)return;const [la,lo]=t.value.split(',').map(Number);loc={la,lo,n:t.options[t.selectedIndex].text};sv('loc',loc);msg='';$('#sheet').hidden=true;render()}
+  else if(t.dataset.th){const v=parseFloat(String(t.value).replace(',','.'));if(v>0)S.th[t.dataset.th]=v;else delete S.th[t.dataset.th];save();render()}
+  else if(t.id==='town'||t.id==='town2'){if(!t.value)return;const [la,lo]=t.value.split(',').map(Number);loc={la,lo,n:t.options[t.selectedIndex].text};sv('loc',loc);msg='';closeSheet();render()}
   else if(t.dataset.num){cards[t.dataset.num].num=t.value.replace(/\s/g,'');sv('cards',cards);render()}
   else if(t.dataset.d){cards[t.dataset.d].d=parseFloat(t.value.replace(',','.'));sv('cards',cards);render()}
 });
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+let qt;$('#q').addEventListener('input',e=>{q=e.target.value;$('#qx').hidden=!q;shown=25;clearTimeout(qt);qt=setTimeout(render,180)});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 $('#yr').textContent=new Date().getFullYear();
 addEventListener('resize',inds);document.fonts&&document.fonts.ready.then(inds);
 
+/* collapsing header */
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const h=$('#hero');$('#mini').classList.toggle('on',S.view==='list'&&scrollY>h.offsetHeight-70)})},{passive:true});
+
+/* swipe on cards */
+let sw=null,swiped=false;
+document.addEventListener('touchstart',e=>{
+  const st=e.target.closest('article.st');
+  if(st&&!e.target.closest('button,a')){sw={st,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,h:null}}
+  if(!sw&&scrollY<=0&&S.view==='list'&&$('#sheet').hidden)pt={y:e.touches[0].clientY,d:0};else pt=null;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  const t=e.touches[0];
+  if(sw){
+    const dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+    if(sw.h===null&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.h=Math.abs(dx)>Math.abs(dy)*1.2;
+    if(sw.h){e.preventDefault();sw.dx=dx;sw.st.classList.add('drag');sw.st.style.transform=`translateX(${dx*.85}px) rotate(${dx/60}deg)`;
+      const w=sw.st.parentNode;w.classList.toggle('goR',dx>20);w.classList.toggle('goL',dx<-20);
+      if(Math.abs(dx)>95&&!sw.hp){sw.hp=1;hap(15)}else if(Math.abs(dx)<95)sw.hp=0;
+      pt=null;return}
+  }
+  if(pt){const d=t.clientY-pt.y;if(d>0&&scrollY<=0){pt.d=d;const p=$('#ptr'),k=Math.min(d,140);p.style.transform=`translateY(${k*.6-40}px) rotate(${d*2}deg)`;p.style.opacity=Math.min(1,d/70);if(d>80&&!pt.hp){pt.hp=1;hap(12)}}}
+},{passive:false});
+document.addEventListener('touchend',()=>{
+  if(sw&&sw.h){
+    const {st,dx}=sw,w=st.parentNode,id=st.dataset.id;
+    swiped=true;setTimeout(()=>swiped=false,350);
+    st.classList.remove('drag');st.style.transform='';
+    setTimeout(()=>w.classList.remove('goR','goL'),300);
+    if(dx>95){logTrip(id);const s=cache[id];if(s)location.href=navUrl(s)}
+    else if(dx<-95)toggleFav(id);
+  }
+  sw=null;
+  if(pt){const p=$('#ptr');
+    if(pt.d>80){p.classList.add('spin');p.style.transform='translateY(20px)';p.style.opacity=1;hap(10);
+      Promise.resolve(load()).finally(()=>setTimeout(()=>{p.classList.remove('spin');p.style.transition='transform .4s,opacity .4s';p.style.transform='translateY(-70px)';p.style.opacity=0;setTimeout(()=>p.style.transition='',450)},500))}
+    else{p.style.transition='transform .3s,opacity .3s';p.style.transform='translateY(-70px)';p.style.opacity=0;setTimeout(()=>p.style.transition='',350)}
+    pt=null}
+});
+let pt=null;
+
+/* start */
+applyTheme();
 stations=Object.values(cache);
 if(loc)render();
 gps();load();
+setTimeout(()=>$('#splash').classList.add('out'),900);setTimeout(()=>$('#splash').remove(),1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ld('fetched',0)>30*60e3)load()});
 }
 </script>
