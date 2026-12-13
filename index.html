@@ -61,7 +61,7 @@ a{color:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;font-size:12px}
 .stats>div{background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:7px 9px;animation:rise .5s var(--ease) both}
 .stats>div:nth-child(2){animation-delay:.05s}.stats>div:nth-child(3){animation-delay:.1s}.stats>div:nth-child(4){animation-delay:.15s}
-.stats b{display:block;font:700 19px "Archivo Narrow",system-ui,sans-serif}
+.stats b{display:block;font:700 clamp(15px,4.6vw,19px) "Archivo Narrow",system-ui,sans-serif;white-space:nowrap}
 .fuel{position:relative;display:flex;gap:4px;margin-top:16px;background:rgb(22 18 15/.85);border-radius:14px;padding:4px}
 .fuel .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:11px;background:linear-gradient(135deg,#ff7a33,#ff4d17);box-shadow:0 4px 14px rgb(255 77 23/.5);transition:transform .45s var(--spring),width .45s var(--spring);z-index:0}
 .fuel button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:11px;min-height:42px;font-weight:700;cursor:pointer;color:#d9cfc5}
@@ -104,7 +104,8 @@ select option{background:#1f1b18}
 .lg{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 15px Archivo,system-ui,sans-serif;color:#16120f;box-shadow:0 4px 12px rgb(0 0 0/.25);transition:transform .35s var(--spring)}
 .st:hover .lg{transform:rotate(-6deg) scale(1.06)}
 .lg img{width:86%;height:86%;object-fit:contain}
-.lg.ini{background:linear-gradient(135deg,#ff7a33,#e83a0c);color:#fff}
+.lg.ini{background:var(--bc,linear-gradient(135deg,#ff7a33,#e83a0c));color:var(--bt,#fff);font-size:var(--bs,15px);letter-spacing:-.02em;text-align:center;line-height:1}
+.lg img{opacity:0;transition:opacity .4s var(--ease)}.lg img.on{opacity:1}
 .nm{font-weight:800;font-size:17px;line-height:1.2}
 .ad{font-size:13px;color:var(--mute)}
 .pr{text-align:right;padding-top:12px}
@@ -233,6 +234,32 @@ for(const [k,v] of Object.entries(cache)){if(!v||typeof v.la!=='number'||typeof 
 const save=()=>sv('s',S);
 
 const sid=x=>(x.latitude||0).toFixed(5)+','+(x.longitude||0).toFixed(5);
+const BRANDS=[
+ {re:/viada/i,d:'viada.lt',t:'VIADA',c:'#e30613'},
+ {re:/circle\s*k/i,d:'circlek.lt',t:'K',c:'linear-gradient(135deg,#ee2a24,#f58220)',s:'24px'},
+ {re:/neste/i,d:'neste.lt',t:'NESTE',c:'#00843d'},
+ {re:/orlen/i,d:'orlen.lt',t:'ORLEN',c:'#e2001a'},
+ {re:/baltic\s*petroleum/i,d:'balticpetroleum.lt',t:'BP',c:'#003b7a'},
+ {re:/emsi/i,d:'emsi.lt',t:'EMSI',c:'#0057a8'},
+ {re:/saurida/i,d:'saurida.lt',t:'SAU',c:'#1f6f3f'},
+ {re:/jozita/i,d:'',t:'JOZ',c:'#d4202a'},
+ {re:/alau[sš]a/i,d:'',t:'ALA',c:'#c8102e'},
+ {re:/stateta|statoil/i,d:'',t:'ST',c:'#e2001a'},
+ {re:/skulas/i,d:'',t:'SKU',c:'#004b93'},
+ {re:/boost/i,d:'',t:'BST',c:'#111',tc:'#ffd400'},
+ {re:/trevena/i,d:'',t:'TR',c:'#0a5c36'},
+ {re:/eniris/i,d:'',t:'EN',c:'#ef7d00'}
+];
+const brandOf=s=>BRANDS.find(b=>b.re.test((s.n||'')+' '+(s.c||'')));
+function logoHTML(s){
+  const b=brandOf(s),txt=esc(b?b.t:(s.n||'?').replace(/^(UAB|AB|IĮ)\s+/i,'').slice(0,2).toUpperCase());
+  const st=b?` style="--bc:${b.c};--bt:${b.tc||'#fff'};--bs:${b.s||(b.t.length>3?'11px':'15px')}"`:'';
+  const srcs=[s.lg,b&&b.d?`https://www.google.com/s2/favicons?domain=${b.d}&sz=128`:''].filter(Boolean);
+  if(!srcs.length)return `<div class="lg ini"${st}>${txt}</div>`;
+  return `<div class="lg ini"${st} data-t="${txt}" data-alt="${esc(srcs.slice(1).join('|'))}"><img src="${esc(srcs[0])}" alt="" onload="lgOk(this)" onerror="lgFail(this)"></div>`;
+}
+window.lgOk=img=>{if(img.naturalWidth&&img.naturalWidth<32){lgFail(img);return}img.parentNode.classList.remove('ini');img.parentNode.firstChild!==img&&(img.parentNode.firstChild.nodeType===3)&&img.parentNode.firstChild.remove();img.classList.add('on')};
+window.lgFail=img=>{const p=img.parentNode;if(!p)return;const alt=(p.dataset.alt||'').split('|').filter(Boolean);if(alt.length){p.dataset.alt=alt.slice(1).join('|');img.src=alt[0];return}p.classList.add('ini');p.textContent=p.dataset.t};
 const chainOf=x=>CHAINS.find(c=>c.re.test(x.gas_station_name+' '+(x.company?.name||'')));
 const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const town=a=>(a||'').split(',')[0].trim();
@@ -323,7 +350,7 @@ function render(){
     const ini=esc((r.s.n||'?').slice(0,2).toUpperCase());
     return `<article class="st glass${isB?' best':''}" style="--i:${Math.min(i,12)}">
       <span class="rank">#${i+1}</span>
-      <div class="lg${r.s.lg?'':' ini'}">${r.s.lg?`<img src="${esc(r.s.lg)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'">`:ini}</div>
+      ${logoHTML(r.s)}
       <div><div class="nm">${esc(r.s.n)}</div><div class="ad">${esc(r.s.a)}</div></div>
       <div class="pr"><div class="v num">${eur(r.pe)}</div><div class="o">${r.cd?'be kortelės '+eur(r.raw):'€/l'}${r.old?' · '+ddmm(r.t):''}</div></div>
       <div class="meta"><span class="km num">📍 ~${r.km.toFixed(1).replace('.',',')} km</span>
