@@ -8,101 +8,160 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kuras">
+<meta name="author" content="Justas Rumša">
 <meta name="theme-color" content="#ff5a1f">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#16120f,#f6f1ea);--mute:light-dark(#6d655d,#a89e94);--line:light-dark(#e4ddd3,#332c26);--acc:#ff5a1f;--good:light-dark(#0d7a3e,#3ddc84);--bad:light-dark(#b3261e,#ff7b72)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+:root{color-scheme:dark;--bg:#0f0c0a;--card:rgb(255 255 255/.06);--card2:rgb(255 255 255/.1);--ink:#f6f1ea;--mute:#a89e94;--line:rgb(255 255 255/.12);--acc:#ff5a1f;--acc2:#ff8a3d;--good:#3ddc84;--bad:#ff7b72;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+body::before{width:60vw;height:60vw;max-width:420px;max-height:420px;background:radial-gradient(circle,#ff5a1f,transparent 70%);top:40vh;left:-20vw;animation:orb 18s ease-in-out infinite alternate}
+body::after{width:50vw;height:50vw;max-width:360px;max-height:360px;background:radial-gradient(circle,#ffb03d,transparent 70%);top:70vh;right:-15vw;opacity:.25;animation:orb 22s ease-in-out infinite alternate-reverse}
+@keyframes orb{to{transform:translate(12vw,-18vh) scale(1.2)}}
 button,input,select{font:inherit;color:inherit}
+button{transition:transform .25s var(--spring),background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+button:active{transform:scale(.95)}
 a{color:inherit}
 .num{font-family:"Archivo Narrow","Arial Narrow",Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.glass{background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 8px 32px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.08)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgb(255 90 31/.55)}70%{box-shadow:0 0 0 10px rgb(255 90 31/0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--acc);color:#16120f;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
-.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
-.hero h1{font:800 15px Archivo,system-ui,sans-serif;margin:0;letter-spacing:.02em}
-.loc{border:0;background:#16120f;color:#fff;border-radius:999px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.big{display:flex;align-items:flex-end;gap:12px;margin-top:16px}
-.big .p{font:700 clamp(64px,22vw,104px)/.9 "Archivo Narrow",system-ui,sans-serif;letter-spacing:-.02em}
-.big .u{font-weight:600;padding-bottom:8px}
-.where{font-weight:600;margin-top:6px;font-size:15px}
-.stats{display:flex;gap:18px;margin-top:14px;font-size:14px;flex-wrap:wrap}
-.stats b{display:block;font:700 20px "Archivo Narrow",system-ui,sans-serif}
-.fuel{display:flex;gap:6px;margin-top:16px}
-.fuel button{flex:1;border:2px solid #16120f;background:transparent;border-radius:12px;min-height:44px;font-weight:700;cursor:pointer}
-.fuel button[aria-pressed=true]{background:#16120f;color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#ff6a26 0%,#ff4d17 45%,#e83a0c 100%);color:#16120f;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 28px 28px;box-shadow:0 20px 50px rgb(255 77 23/.25);animation:fade .6s var(--ease)}
+.hero::before{content:"";position:absolute;width:320px;height:320px;right:-110px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.35),transparent 65%);animation:orb 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.18) 50%,transparent 60%);animation:sheen 6s ease-in-out 1s infinite;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:#16120f;display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 0 0/.25)}
+.brand .logo svg{width:20px;height:20px;animation:float 4s ease-in-out infinite}
+.hero h1{font:800 17px Archivo,system-ui,sans-serif;margin:0;letter-spacing:.14em}
+.loc{border:1px solid rgb(255 255 255/.25);background:rgb(22 18 15/.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc:hover{background:#16120f;box-shadow:0 6px 18px rgb(0 0 0/.3)}
+.lbl{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.big{display:flex;align-items:flex-end;gap:10px;margin-top:2px}
+.big .p{font:700 clamp(64px,22vw,104px)/.9 "Archivo Narrow",system-ui,sans-serif;letter-spacing:-.02em;text-shadow:0 2px 0 rgb(255 255 255/.15)}
+.big .p.pop{animation:rise .5s var(--spring)}
+.big .u{font-weight:700;padding-bottom:8px}
+.where{font-weight:600;margin-top:6px;font-size:15px;min-height:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;font-size:12px}
+.stats>div{background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:7px 9px;animation:rise .5s var(--ease) both}
+.stats>div:nth-child(2){animation-delay:.05s}.stats>div:nth-child(3){animation-delay:.1s}.stats>div:nth-child(4){animation-delay:.15s}
+.stats b{display:block;font:700 19px "Archivo Narrow",system-ui,sans-serif}
+.fuel{position:relative;display:flex;gap:4px;margin-top:16px;background:rgb(22 18 15/.85);border-radius:14px;padding:4px}
+.fuel .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:11px;background:linear-gradient(135deg,#ff7a33,#ff4d17);box-shadow:0 4px 14px rgb(255 77 23/.5);transition:transform .45s var(--spring),width .45s var(--spring);z-index:0}
+.fuel button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:11px;min-height:42px;font-weight:700;cursor:pointer;color:#d9cfc5}
+.fuel button[aria-pressed=true]{color:#16120f}
+.fuel button:hover{color:#fff}.fuel button[aria-pressed=true]:hover{color:#16120f}
 </style>
 <header class="hero">
-  <div class="top"><h1>KURAS</h1><button class="loc" id="locBtn">Nustatoma vieta…</button></div>
+  <div class="top">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M15 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M9.5 9.5c0 0-2 2.2-2 3.4a2 2 0 0 0 4 0c0-1.2-2-3.4-2-3.4z" fill="#ff5a1f"/></svg></div><h1>KURAS</h1></div>
+    <button class="loc" id="locBtn">Nustatoma vieta…</button>
+  </div>
+  <div class="lbl" id="bigL">Geriausias pasirinkimas</div>
   <div class="big"><div class="p num" id="bigP">–</div><div class="u">€/l</div></div>
-  <div class="where" id="bigW">Ieškau pigiausios degalinės šalia tavęs</div>
+  <div class="where" id="bigW">Ieškau geriausios degalinės šalia tavęs…</div>
   <div class="stats" id="stats"></div>
-  <div class="fuel" id="fuel">
+  <div class="fuel" id="fuel"><span class="ind" id="fuelInd"></span>
     <button data-f="dyzelinas">Dyzelinas</button><button data-f="benzinas_95">Benzinas 95</button><button data-f="snd">Dujos</button>
   </div>
 </header>
 
 <style>
-main{max-width:720px;margin:0 auto;padding:14px 14px 0}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{border:0;background:transparent;border-radius:9px;padding:8px 11px;min-height:38px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 0}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.seg{position:relative;flex:1;display:flex;border-radius:14px;padding:4px}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:10px;background:var(--ink);transition:transform .45s var(--spring),width .45s var(--spring);z-index:0}
+.seg button{position:relative;z-index:1;flex:1;border:0;background:transparent;border-radius:10px;padding:8px 10px;min-height:42px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--bg)}
+.seg button:not([aria-pressed=true]):hover{color:var(--ink)}
+.favchip{border-radius:14px;min-width:52px;min-height:50px;font-size:20px;cursor:pointer;color:var(--mute)}
+.favchip[aria-pressed=true]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.18)}
+.favchip:hover{color:var(--ink)}
+select{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;font-size:16px}
+select option{background:#1f1b18}
 .note{font-size:13px;color:var(--mute);margin:0 2px 12px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
-.st.best{border:2px solid var(--acc)}
-.lg{width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden;font:800 15px Archivo,system-ui,sans-serif;color:var(--mute)}
-.lg img{width:100%;height:100%;object-fit:contain}
+.st{position:relative;overflow:hidden;border-radius:20px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px;align-items:start;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+.st:hover{transform:translateY(-3px);background:var(--card2);box-shadow:0 16px 40px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.1)}
+.st.best{border-color:rgb(255 90 31/.7);background:linear-gradient(135deg,rgb(255 90 31/.18),rgb(255 255 255/.05))}
+.st.best::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.08) 50%,transparent 60%);animation:sheen 4s ease-in-out 1s infinite;pointer-events:none}
+.rank{position:absolute;top:10px;right:12px;font:800 11px Archivo,system-ui,sans-serif;color:var(--mute);opacity:.7}
+.lg{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 15px Archivo,system-ui,sans-serif;color:#16120f;box-shadow:0 4px 12px rgb(0 0 0/.25);transition:transform .35s var(--spring)}
+.st:hover .lg{transform:rotate(-6deg) scale(1.06)}
+.lg img{width:86%;height:86%;object-fit:contain}
+.lg.ini{background:linear-gradient(135deg,#ff7a33,#e83a0c);color:#fff}
 .nm{font-weight:800;font-size:17px;line-height:1.2}
 .ad{font-size:13px;color:var(--mute)}
-.pr{text-align:right}
+.pr{text-align:right;padding-top:12px}
 .pr .v{font:700 30px/1 "Archivo Narrow",system-ui,sans-serif}
+.st.best .pr .v{color:var(--acc2)}
 .pr .o{font-size:12px;color:var(--mute)}
-.meta{grid-column:2/4;display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.meta{grid-column:2/4;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:4px}
 .meta .km{font-weight:700}
 .sv{color:var(--good);font-weight:700}.ls{color:var(--bad);font-weight:700}
-.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 .tag.c{border-color:var(--acc);color:var(--acc)}
-.acts{grid-column:1/4;display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.acts a,.acts button{flex:1 1 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:42px;padding:9px 10px;font-weight:700;font-size:14px;cursor:pointer}
-.acts .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.hot{background:var(--acc);border-color:var(--acc);color:#16120f;animation:pulse 2.2s infinite}
+.acts{grid-column:1/4;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts a,.acts button{flex:1 1 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card2);border-radius:12px;min-height:42px;padding:9px 10px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .25s var(--spring),background .3s,border-color .3s,box-shadow .3s}
+.acts a:hover,.acts button:hover{border-color:rgb(255 255 255/.3);transform:translateY(-1px)}
+.acts a:active{transform:scale(.95)}
+.acts .go{background:linear-gradient(135deg,#ff7a33,#ff4d17);color:#16120f;border-color:transparent;box-shadow:0 6px 18px rgb(255 77 23/.35)}
+.acts .go:hover{box-shadow:0 10px 26px rgb(255 77 23/.5)}
+.acts .fav{flex:0 0 46px}
 .acts .fav[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
-.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.acts .fav[aria-pressed=true]{animation:rise .4s var(--spring)}
+.empty{text-align:center;padding:40px 16px;color:var(--mute);border-radius:20px;animation:rise .5s var(--ease)}
+.sk{height:132px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,rgb(255 255 255/.04) 25%,rgb(255 255 255/.1) 37%,rgb(255 255 255/.04) 63%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
+.more{display:block;width:100%;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.more:hover{background:var(--card2)}
 </style>
 <main>
 <section id="v-list">
   <div class="bar">
-    <div class="seg" id="sort"><button data-s="price">Kaina</button><button data-s="real">Realiai pigiausia</button><button data-s="dist">Arčiausia</button></div>
-    <select id="rad" aria-label="Spindulys"><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="40">40 km</option><option value="80">80 km</option></select>
-    <div class="seg" id="favOnly"><button data-v="0">Visos</button><button data-v="1">★ Mėgstamos</button></div>
+    <div class="seg glass" id="sort"><span class="ind" id="sortInd"></span><button data-s="smart">⚡ Arti ir pigu</button><button data-s="cheap">💸 Pigiausia LT</button></div>
+    <button class="favchip glass" id="favOnly" aria-pressed="false" aria-label="Rodyti tik mėgstamas">★</button>
   </div>
   <p class="note" id="note"></p>
-  <div id="list"><div class="empty">Kraunu LEA kainas…</div></div>
+  <div id="list"><div class="sk"></div><div class="sk" style="animation-delay:.15s"></div><div class="sk" style="animation-delay:.3s"></div></div>
 </section>
 
 <style>
-h2{font:800 26px/1.1 Archivo,system-ui,sans-serif;margin:8px 0 6px}
-.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
-.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+h2{font:800 28px/1.1 Archivo,system-ui,sans-serif;margin:8px 0 6px;animation:rise .5s var(--ease)}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px;animation:rise .5s var(--ease) .05s both}
+.cd{border-radius:20px;padding:16px;margin-bottom:12px;animation:rise .5s var(--ease) both;transition:transform .35s var(--ease),background .35s}
+.cd:hover{background:var(--card2)}
+.cd:nth-child(2){animation-delay:.06s}.cd:nth-child(3){animation-delay:.12s}.cd:nth-child(4){animation-delay:.18s}
 .cd .h{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .cd .h b{font-size:17px}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .row label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px;flex:1 1 140px}
-input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;font-size:16px;width:100%}
-.sw{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
-.sw[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16120f}
+input[type=text],input[type=number]{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;font-size:16px;width:100%;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgb(255 90 31/.25)}
+.sw{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.sw:hover{border-color:rgb(255 255 255/.3)}
+.sw[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16120f;box-shadow:0 4px 14px rgb(255 77 23/.4)}
 .lnk{font-weight:700;color:var(--acc)}
-.wallet{background:#fff;color:#000;border-radius:12px;padding:12px;margin-top:10px;text-align:center}
+.wallet{background:#fff;color:#000;border-radius:14px;padding:12px;margin-top:10px;text-align:center}
 .wallet svg{max-width:100%;height:auto}
+footer{max-width:720px;margin:24px auto 0;padding:0 14px 10px;text-align:center;font-size:12px;color:var(--mute);animation:fade 1s var(--ease)}
+footer b{color:var(--ink);font-weight:800}
+footer .heart{display:inline-block;color:var(--acc);animation:float 2.5s ease-in-out infinite}
 </style>
 <section id="v-cards" hidden>
   <h2>Nuolaidų kortelės</h2>
@@ -112,35 +171,40 @@ input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--
 
 <section id="v-set" hidden>
   <h2>Nustatymai</h2>
-  <p class="lead">Pagal šiuos skaičius apskaičiuoju, ar apsimoka važiuoti toliau dėl pigesnio kuro.</p>
-  <div class="cd">
+  <p class="lead">Pagal šiuos skaičius „Arti ir pigu“ apskaičiuoja, ar apsimoka važiuoti toliau dėl pigesnio kuro.</p>
+  <div class="cd glass">
     <div class="row">
       <label>Kiek pili vienu kartu (l)<input type="number" id="tank" min="5" max="150" inputmode="decimal"></label>
       <label>Sąnaudos (l/100 km)<input type="number" id="cons" min="2" max="30" step="0.1" inputmode="decimal"></label>
     </div>
   </div>
-  <div class="cd">
+  <div class="cd glass">
     <b>Vieta</b>
     <div class="row">
-      <button class="sw" id="gpsBtn">Naudoti GPS</button>
+      <button class="sw" id="gpsBtn">📍 Naudoti GPS</button>
       <select id="town" aria-label="Miestas"><option value="">Arba pasirink miestą…</option></select>
     </div>
   </div>
   <p class="note">Duomenys: <a href="https://degalukainos.ena.lt/">Lietuvos energetikos agentūra (LEA)</a>, degalinių pateiktos rytinės kainos be lojalumo nuolaidų. Kainos atnaujinamos darbo dienomis apie 10 val.; per dieną degalinė jas gali pakeisti. Atstumas yra tiesiai ×1,3, apytikslis kelias.</p>
 </section>
 </main>
+<footer>© <span id="yr">2026</span> <b>Justas Rumša</b>. Visos teisės saugomos.<br>Sukurta su <span class="heart">♥</span> Klaipėdoje</footer>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;border:0;background:transparent;min-height:50px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;border-radius:12px}
-nav button[aria-pressed=true]{color:var(--ink);background:var(--bg)}
-.sheet{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:end center;z-index:9}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;padding:6px;border-radius:22px;z-index:5;background:rgb(31 27 24/.6)}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;border-radius:16px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.14);transition:transform .45s var(--spring),width .45s var(--spring)}
+nav button{position:relative;z-index:1;flex:1;border:0;background:transparent;min-height:50px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;border-radius:16px}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button:hover{color:var(--ink)}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:end center;z-index:9;animation:fade .25s var(--ease)}
 .sheet[hidden]{display:none}
-.sheet .in{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet .in{background:rgb(31 27 24/.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line);border-bottom:0;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));animation:up .45s var(--spring)}
+.sheet .in::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .sheet .in b{font-size:20px}
-.sheet .x{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
+.sheet .x{margin-top:14px;width:100%;min-height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
 </style>
-<nav id="nav"><button data-v="list">Degalinės</button><button data-v="cards">Kortelės</button><button data-v="set">Nustatymai</button></nav>
+<nav id="nav" class="glass"><span class="ind" id="navInd"></span><button data-v="list">⛽ Degalinės</button><button data-v="cards">💳 Kortelės</button><button data-v="set">⚙️ Nustatymai</button></nav>
 <div class="sheet" id="sheet" hidden><div class="in"><b id="shT"></b><div id="shB"></div><button class="x" id="shX">Uždaryti</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
@@ -161,7 +225,9 @@ const eur2=v=>v.toFixed(2).replace('.',',');
 const ld=(k,d)=>{try{const v=localStorage.getItem('kuras_'+k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem('kuras_'+k,JSON.stringify(v))}catch(e){}};
 
-const S=Object.assign({fuel:'dyzelinas',sort:'price',rad:10,favOnly:'0',tank:50,cons:8,view:'list'},ld('s',{}));
+const S=Object.assign({fuel:'dyzelinas',sort:'smart',favOnly:'0',tank:50,cons:8,view:'list'},ld('s',{}));
+if(!['smart','cheap'].includes(S.sort))S.sort='smart';
+let shown=25,lastBig='';
 let msg='',lea='';let cards=ld('cards',{}),favs=new Set(ld('favs',[])),loc=ld('loc',null),cache=ld('cache',{}),stations=[];
 for(const [k,v] of Object.entries(cache)){if(!v||typeof v.la!=='number'||typeof v.lo!=='number'||!v.p||typeof v.p!=='object')delete cache[k]}
 const save=()=>sv('s',S);
@@ -218,49 +284,74 @@ function rows(){
     const disc=cd?(+cards[ch.k].d||ch.d)/100:0,pe=s.p[f].v-disc;
     const trip=2*km*S.cons/100*pe,total=S.tank*pe+trip;
     return {s,km,ch,cd,pe,raw:s.p[f].v,t:s.p[f].t,old:s.p[f].t.slice(0,10)<latest.slice(0,10),total};
-  }).filter(r=>r.km<=S.rad&&(S.favOnly!=='1'||favs.has(sid({latitude:r.s.la,longitude:r.s.lo}))));
+  }).filter(r=>(S.favOnly!=='1'||favs.has(sid({latitude:r.s.la,longitude:r.s.lo}))));
 }
 
 function render(){
   for(const b of document.querySelectorAll('#fuel button'))b.setAttribute('aria-pressed',b.dataset.f===S.fuel);
   for(const b of document.querySelectorAll('#sort button'))b.setAttribute('aria-pressed',b.dataset.s===S.sort);
-  for(const b of document.querySelectorAll('#favOnly button'))b.setAttribute('aria-pressed',b.dataset.v===S.favOnly);
+  $('#favOnly').setAttribute('aria-pressed',S.favOnly==='1');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);
   for(const v of ['list','cards','set'])$('#v-'+v).hidden=S.view!==v;
-  $('#rad').value=S.rad;$('#tank').value=S.tank;$('#cons').value=S.cons;
+  requestAnimationFrame(inds);
+  $('#tank').value=S.tank;$('#cons').value=S.cons;
   $('#locBtn').textContent=loc?'📍 '+loc.n:'Nustatoma vieta…';
   renderCards();
   if(!stations.length)return;
   const R=rows();
-  if(!R.length){$('#list').innerHTML=`<div class="empty">${loc?'Šiame spindulyje kainų nėra. Padidink spindulį.':'Laukiu vietos…'}<br><br><small style="opacity:.6">${esc(lea||'LEA: dar kraunama')} · su ${esc(FUEL[S.fuel]||S.fuel)} kaina: ${stations.filter(x=>x.p&&x.p[S.fuel]).length} · vieta: ${loc?esc(loc.n)+' '+(+loc.la).toFixed(3)+', '+(+loc.lo).toFixed(3):'nėra'} · spindulys ${esc(S.rad)} km · ${S.favOnly==='1'?'tik mėgstamos':'visos'}</small></div>`;$('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';return}
+  const smart=S.sort==='smart';
+  $('#bigL').textContent=smart?'Geriausias pasirinkimas šalia':'Pigiausia visoje Lietuvoje';
+  if(!R.length){
+    const fav=S.favOnly==='1';
+    $('#list').innerHTML=`<div class="empty glass">${fav?'Dar nepažymėjai mėgstamų degalinių.<br>Spausk ★ prie degalinės, o čia išjunk žvaigždutę.':loc?'Šio kuro kainų dar nėra. Pabandyk kitą kuro rūšį.':'Laukiu vietos…'}${lea.startsWith('LEA klaida')?'<br><small>'+esc(lea)+'</small>':''}</div>`;
+    $('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';$('#note').textContent=msg;return}
   const near=R.reduce((a,b)=>a.km<b.km?a:b);
-  const key={price:r=>r.pe,dist:r=>r.km,real:r=>r.total}[S.sort];
+  const key=smart?(r=>r.total):(r=>r.pe);
   R.sort((a,b)=>key(a)-key(b)||a.km-b.km);
-  const cheap=R.reduce((a,b)=>a.pe<b.pe||(a.pe===b.pe&&a.km<b.km)?a:b);
+  const best=R[0];
+  const cheapest=R.reduce((a,b)=>a.pe<b.pe||(a.pe===b.pe&&a.km<b.km)?a:b);
   const ps=R.map(r=>r.raw),avg=ps.reduce((a,b)=>a+b,0)/ps.length;
-  $('#bigP').textContent=eur(cheap.pe);
-  $('#bigW').textContent=`${cheap.s.n}, ${town(cheap.s.a)} · ~${cheap.km.toFixed(1).replace('.',',')} km${cheap.cd?' · su kortele':''}`;
+  countTo($('#bigP'),best.pe);
+  $('#bigW').textContent=`${best.s.n}, ${town(best.s.a)} · ~${best.km.toFixed(1).replace('.',',')} km${best.cd?' · su kortele':''}`;
   const lt=R.reduce((m,r)=>r.t>m?r.t:m,'');
-  $('#stats').innerHTML=`<div>Vidurkis<b class="num">${eur(avg)}</b></div><div>Brangiausia<b class="num">${eur(Math.max(...ps))}</b></div><div>Degalinių<b class="num">${R.length}</b></div><div>Kainos<b class="num">${ddmm(lt)}</b></div>`;
-  const oldN=R.filter(r=>r.old).length;
-  $('#note').textContent=msg+(S.sort==='real'?`„Realiai pigiausia“: ${S.tank} l + kelionė ten ir atgal, palyginta su arčiausia degaline. `:'')+(oldN?`${oldN} degal. kaina senesnė (pažymėta data). `:'');
-  $('#list').innerHTML=R.slice(0,60).map(r=>{
-    const id=sid({latitude:r.s.la,longitude:r.s.lo}),diff=near.total-r.total,isB=r===cheap;
+  $('#stats').innerHTML=`<div>Vidurkis<b class="num">${eur(avg)}</b></div><div>Min. LT<b class="num">${eur(cheapest.pe)}</b></div><div>Arčiausia<b class="num">${near.km.toFixed(1).replace('.',',')} km</b></div><div>Kainos<b class="num">${ddmm(lt)}</b></div>`;
+  const oldN=R.slice(0,shown).filter(r=>r.old).length;
+  $('#note').textContent=msg+(smart?`Rikiuota pagal tikrą kainą: ${S.tank} l kuro + kelionė ten ir atgal (${String(S.cons).replace('.',',')} l/100 km). `:'Rikiuota tik pagal kainą, atstumas nesvarbus. ')+(oldN?`${oldN} degal. kaina senesnė (pažymėta data). `:'');
+  const list=R.slice(0,shown);
+  $('#list').innerHTML=list.map((r,i)=>{
+    const id=sid({latitude:r.s.la,longitude:r.s.lo}),diff=near.total-r.total,isB=r===best;
     const ini=esc((r.s.n||'?').slice(0,2).toUpperCase());
-    return `<article class="st${isB?' best':''}">
-      <div class="lg">${r.s.lg?`<img src="${esc(r.s.lg)}" alt="" loading="lazy" onerror="this.remove()">`:ini}</div>
+    return `<article class="st glass${isB?' best':''}" style="--i:${Math.min(i,12)}">
+      <span class="rank">#${i+1}</span>
+      <div class="lg${r.s.lg?'':' ini'}">${r.s.lg?`<img src="${esc(r.s.lg)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'">`:ini}</div>
       <div><div class="nm">${esc(r.s.n)}</div><div class="ad">${esc(r.s.a)}</div></div>
       <div class="pr"><div class="v num">${eur(r.pe)}</div><div class="o">${r.cd?'be kortelės '+eur(r.raw):'€/l'}${r.old?' · '+ddmm(r.t):''}</div></div>
-      <div class="meta"><span class="km num">~${r.km.toFixed(1).replace('.',',')} km</span>
-        ${r!==near?`<span class="${diff>=0?'sv':'ls'}">${diff>=0?'Sutaupysi':'Permokėsi'} ${eur2(Math.abs(diff))} € (${S.tank} l)</span>`:'<span class="tag">Arčiausia</span>'}
-        ${isB?'<span class="tag c">Pigiausia</span>':''}
+      <div class="meta"><span class="km num">📍 ~${r.km.toFixed(1).replace('.',',')} km</span>
+        ${isB?`<span class="tag hot">${smart?'Geriausia':'Pigiausia'}</span>`:''}
+        ${r===near?'<span class="tag">Arčiausia</span>':(smart?`<span class="${diff>=0?'sv':'ls'}">${diff>=0?'Sutaupysi':'Permokėsi'} ${eur2(Math.abs(diff))} €</span>`:'')}
         ${r.ch?`<span class="tag${r.cd?' c':''}">${r.cd?'Su '+esc(r.ch.p):esc(r.ch.p)+' −'+String(r.ch.d).replace('.',',')+' ct'}</span>`:''}</div>
       <div class="acts">
         <a class="go" href="https://maps.apple.com/?daddr=${r.s.la},${r.s.lo}&dirflg=d">Važiuoti</a>
         <a href="https://waze.com/ul?ll=${r.s.la},${r.s.lo}&navigate=yes">Waze</a>
         ${r.ch?(r.cd&&cards[r.ch.k].num?`<button data-card="${r.ch.k}">Kortelė</button>`:`<button data-get="${r.ch.k}">Gauk kortelę</button>`):''}
         <button class="fav" data-fav="${id}" aria-pressed="${favs.has(id)}" aria-label="Mėgstama">★</button>
-      </div></article>`}).join('');
+      </div></article>`}).join('')+(R.length>shown?`<button class="more glass" id="moreBtn">Rodyti daugiau (${R.length-shown})</button>`:'');
+}
+
+function inds(){
+  for(const [wrap,ind,sel] of [['#fuel','#fuelInd','[aria-pressed=true]'],['#sort','#sortInd','[aria-pressed=true]'],['#nav','#navInd','[aria-pressed=true]']]){
+    const w=$(wrap),b=w&&w.querySelector('button'+sel),i=$(ind);if(!b||!i)continue;
+    i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-i.offsetLeft}px)`;
+  }
+}
+function countTo(el,to){
+  const key=S.fuel+S.sort+to.toFixed(3);if(key===lastBig)return;lastBig=key;
+  const from=parseFloat((el.textContent||'').replace(',','.'));
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  if(!isFinite(from)||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=eur(to);return}
+  const t0=performance.now(),d=650;
+  const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=eur(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
 }
 
 function renderCards(){
@@ -280,9 +371,10 @@ function showCard(k){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.f){S.fuel=b.dataset.f;save();render()}
-  else if(b.dataset.s){S.sort=b.dataset.s;save();render()}
-  else if(b.dataset.v&&b.parentElement.id==='favOnly'){S.favOnly=b.dataset.v;save();render()}
+  if(b.dataset.f){S.fuel=b.dataset.f;shown=25;save();render()}
+  else if(b.dataset.s){S.sort=b.dataset.s;shown=25;save();render();scrollTo({top:0,behavior:'smooth'})}
+  else if(b.id==='favOnly'){S.favOnly=S.favOnly==='1'?'0':'1';save();render()}
+  else if(b.id==='moreBtn'){shown+=25;render()}
   else if(b.dataset.v&&b.parentElement.id==='nav'){S.view=b.dataset.v;save();render();scrollTo(0,0)}
   else if(b.dataset.fav){const i=b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);sv('favs',[...favs]);b.setAttribute('aria-pressed',favs.has(i))}
   else if(b.dataset.has){const k=b.dataset.has;cards[k]=Object.assign(cards[k]||{},{has:!cards[k]?.has});sv('cards',cards);render()}
@@ -291,17 +383,18 @@ document.addEventListener('click',e=>{
   else if(b.id==='locBtn'){sheet('Vieta',`<div class="row"><button class="sw" id="gps2">📍 Naudoti GPS</button></div><div class="row"><select id="town2" style="width:100%">${$('#town').innerHTML}</select></div>`)}
   else if(b.id==='gps2'||b.id==='gpsBtn'){$('#sheet').hidden=true;gps()}
   else if(b.id==='shX')$('#sheet').hidden=true;
-  else if(b.id==='retryBtn'){$('#list').innerHTML='<div class="empty">Kraunu LEA kainas…</div>';load()}
+  else if(b.id==='retryBtn'){$('#list').innerHTML='<div class="sk"></div><div class="sk"></div>';load()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='rad'){S.rad=+t.value;save();render()}
-  else if(t.id==='tank'||t.id==='cons'){const v=parseFloat(String(t.value).replace(',','.'));if(v>0){S[t.id]=v;save();render()}}
+  if(t.id==='tank'||t.id==='cons'){const v=parseFloat(String(t.value).replace(',','.'));if(v>0){S[t.id]=v;save();render()}}
   else if(t.id==='town'||t.id==='town2'){if(!t.value)return;const [la,lo]=t.value.split(',').map(Number);loc={la,lo,n:t.options[t.selectedIndex].text};sv('loc',loc);msg='';$('#sheet').hidden=true;render()}
   else if(t.dataset.num){cards[t.dataset.num].num=t.value.replace(/\s/g,'');sv('cards',cards);render()}
   else if(t.dataset.d){cards[t.dataset.d].d=parseFloat(t.value.replace(',','.'));sv('cards',cards);render()}
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+$('#yr').textContent=new Date().getFullYear();
+addEventListener('resize',inds);document.fonts&&document.fonts.ready.then(inds);
 
 stations=Object.values(cache);
 if(loc)render();
