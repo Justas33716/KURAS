@@ -162,7 +162,8 @@ const ld=(k,d)=>{try{const v=localStorage.getItem('kuras_'+k);return v?JSON.pars
 const sv=(k,v)=>{try{localStorage.setItem('kuras_'+k,JSON.stringify(v))}catch(e){}};
 
 const S=Object.assign({fuel:'dyzelinas',sort:'price',rad:10,favOnly:'0',tank:50,cons:8,view:'list'},ld('s',{}));
-let msg='';let cards=ld('cards',{}),favs=new Set(ld('favs',[])),loc=ld('loc',null),cache=ld('cache',{}),stations=[];
+let msg='',lea='';let cards=ld('cards',{}),favs=new Set(ld('favs',[])),loc=ld('loc',null),cache=ld('cache',{}),stations=[];
+for(const [k,v] of Object.entries(cache)){if(!v||typeof v.la!=='number'||typeof v.lo!=='number'||!v.p||typeof v.p!=='object')delete cache[k]}
 const save=()=>sv('s',S);
 
 const sid=x=>(x.latitude||0).toFixed(5)+','+(x.longitude||0).toFixed(5);
@@ -174,8 +175,11 @@ const ddmm=s=>s?s.slice(5,10).replace('-','.'):'';
 
 async function load(){
   try{
-    const r=await fetch(API,{cache:'no-store'});
-    if(!r.ok)throw new Error(r.status);
+    let r;
+    for(let i=0;i<2;i++){
+      try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);r=await fetch(API,{cache:'no-store',signal:ac.signal});clearTimeout(tm);if(r.ok)break}catch(e){r=null}
+    }
+    if(!r||!r.ok)throw new Error(r?r.status:'net');
     const j=await r.json();
     for(const x of j.data||[]){
       if(!x.latitude||!x.longitude)continue;
@@ -184,8 +188,9 @@ async function load(){
       for(const [f,v] of Object.entries(x.prices||{})){if(v&&v.price!=null)p[f]={v:+v.price,t:v.submitted_at}}
       cache[id]={n:x.gas_station_name,c:x.company?.name||'',a:x.address,la:x.latitude,lo:x.longitude,lg:x.logo_url||x.company?.logo_url||'',p};
     }
-    sv('cache',cache);sv('fetched',Date.now());
-  }catch(e){msg+='Nepavyko pasiekti LEA, rodau paskutines išsaugotas kainas. '}
+    sv('cache',cache);sv('fetched',Date.now());lea='LEA: '+(j.data||[]).length+' degalinių gauta';
+  }catch(e){lea='LEA klaida: '+e.message;msg+='Nepavyko pasiekti LEA, rodau paskutines išsaugotas kainas. ';
+    if(!Object.keys(cache).length){$('#list').innerHTML='<div class="empty">Nepavyko užkrauti kainų iš LEA ('+esc(e.message)+'). Patikrink internetą arba išjunk Safari turinio blokatorių / iCloud Private Relay šiai svetainei. <br><br><button class="sw" id="retryBtn">Bandyti dar kartą</button></div>';return}}
   stations=Object.values(cache);
   fillTowns();render();
 }
@@ -198,6 +203,7 @@ function fillTowns(){
 
 function gps(){
   $('#locBtn').textContent='Nustatoma vieta…';
+  setTimeout(()=>{if(!loc)noLoc()},3000);
   if(!navigator.geolocation){noLoc();return}
   navigator.geolocation.getCurrentPosition(p=>{loc={la:p.coords.latitude,lo:p.coords.longitude,n:'Mano vieta'};msg='';sv('loc',loc);render()},noLoc,{enableHighAccuracy:true,timeout:12000,maximumAge:120000});
 }
@@ -226,7 +232,7 @@ function render(){
   renderCards();
   if(!stations.length)return;
   const R=rows();
-  if(!R.length){$('#list').innerHTML=`<div class="empty">${loc?'Šiame spindulyje kainų nėra. Padidink spindulį.':'Laukiu vietos…'}</div>`;$('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';return}
+  if(!R.length){$('#list').innerHTML=`<div class="empty">${loc?'Šiame spindulyje kainų nėra. Padidink spindulį.':'Laukiu vietos…'}<br><br><small style="opacity:.6">${esc(lea||'LEA: dar kraunama')} · su ${esc(FUEL[S.fuel]||S.fuel)} kaina: ${stations.filter(x=>x.p&&x.p[S.fuel]).length} · vieta: ${loc?esc(loc.n)+' '+(+loc.la).toFixed(3)+', '+(+loc.lo).toFixed(3):'nėra'} · spindulys ${esc(S.rad)} km · ${S.favOnly==='1'?'tik mėgstamos':'visos'}</small></div>`;$('#bigP').textContent='–';$('#bigW').textContent='';$('#stats').innerHTML='';return}
   const near=R.reduce((a,b)=>a.km<b.km?a:b);
   const key={price:r=>r.pe,dist:r=>r.km,real:r=>r.total}[S.sort];
   R.sort((a,b)=>key(a)-key(b)||a.km-b.km);
@@ -285,6 +291,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='locBtn'){sheet('Vieta',`<div class="row"><button class="sw" id="gps2">📍 Naudoti GPS</button></div><div class="row"><select id="town2" style="width:100%">${$('#town').innerHTML}</select></div>`)}
   else if(b.id==='gps2'||b.id==='gpsBtn'){$('#sheet').hidden=true;gps()}
   else if(b.id==='shX')$('#sheet').hidden=true;
+  else if(b.id==='retryBtn'){$('#list').innerHTML='<div class="empty">Kraunu LEA kainas…</div>';load()}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
